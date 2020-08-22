@@ -29,9 +29,12 @@
 - [x] Web-based Viewers
 - [x] Inkscape-based Synoptic Editor
 - [x] Compiled Calculations Engine
+- [x] Basic Alarms Processor
+- [x] PostgreSQL/TimescaleDB Historian
+- [x] Grafana Integration
 - [ ] RBAC
 - [ ] Low-latency calculations
-- [ ] Alarms Processor
+- [ ] Advanced Alarms Processor
 - [ ] InfluxDB Integration
 - [ ] Telegraf Integration
 - [ ] PowerBI Direct Integration
