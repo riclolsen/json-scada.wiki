@@ -27,11 +27,13 @@
 
 ## Features Roadmap
 - [x] Web-based Viewers
-- [x] Inkscape-based Synoptic Editor
+- [x] Inkscape-based SVG Synoptic Editor
 - [x] Compiled Calculations Engine
 - [x] Basic Alarms Processor
 - [x] PostgreSQL/TimescaleDB Historian
 - [x] Grafana Integration
+- [x] Docker Demo
+- [ ] Command Line Manager
 - [ ] RBAC
 - [ ] Low-latency calculations
 - [ ] Advanced Alarms Processor
