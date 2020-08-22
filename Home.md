@@ -18,7 +18,8 @@
 - [ ] OPC DA Server
 - [ ] Modbus Client
 - [ ] MQTT
-- [ ] IEC 61850
+- [ ] IEC 61850 MMS
+- [ ] IEC 61850 GOOSE
 - [ ] CIP Ethernet/IP
 - [ ] Siemens S7
 - [ ] BACNET
