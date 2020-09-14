@@ -18,7 +18,7 @@
 - [ ] MQTT
 - [ ] IEC 61850 MMS
 - [ ] IEC 61850 GOOSE
-- [ ] CIP Ethernet/IP
+- [x] CIP Ethernet/IP (libplctags)
 - [ ] Siemens S7
 - [ ] BACNET
 - [ ] IEC 60870-5-103 Client
