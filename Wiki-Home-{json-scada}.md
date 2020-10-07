@@ -32,6 +32,7 @@
 - [x] PostgreSQL/TimescaleDB Historian
 - [x] Grafana Integration
 - [x] Docker Demo
+- [x] Windows Installer
 - [ ] Command Line Manager
 - [ ] RBAC
 - [ ] Low-latency calculations
