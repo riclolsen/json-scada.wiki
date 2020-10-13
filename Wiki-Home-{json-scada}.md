@@ -9,20 +9,21 @@
 - [x] DNP3 Client (TCP, UDP, TLS, Serial)
 - [ ] DNP3 Server (TCP, UDP, TLS, Serial)
 - [x] I104M (OSHMI driver's adapter)
-- [x] ICCP (through I104M)
+- [x] ICCP Client (through I104M)
+- [ ] Secure ICCP Client
 - [ ] OPC UA Client
-- [ ] OPC DA Client
 - [ ] OPC UA Server
+- [ ] OPC DA Client
 - [ ] OPC DA Server
 - [ ] Modbus Client
 - [ ] MQTT
 - [ ] IEC 61850 MMS
 - [ ] IEC 61850 GOOSE
-- [x] CIP Ethernet/IP (libplctags)
+- [x] CIP Ethernet/IP (libplctag)
 - [ ] Siemens S7
 - [ ] BACNET
 - [ ] IEC 60870-5-103 Client
-- [ ] OPC Historical Data Server
+- [ ] OPC UA Historical Data Server
 
 # Features Roadmap
 - [x] Web-based Viewers
@@ -34,10 +35,12 @@
 - [x] Docker Demo
 - [x] Windows Installer
 - [ ] Command Line Manager
-- [ ] RBAC
+- [ ] RBAC (now under development)
+- [ ] Web-based Configuration Manager (now under development)
 - [ ] Low-latency calculations
 - [ ] Advanced Alarms Processor
 - [ ] InfluxDB Integration
 - [ ] Telegraf Integration
+- [x] PowerBI Integration (through PostgreSQL)
 - [ ] PowerBI Direct Integration
 - [ ] NodeRed Integration
