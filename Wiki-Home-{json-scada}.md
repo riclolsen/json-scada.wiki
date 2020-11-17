@@ -1,9 +1,8 @@
 # Protocols Roadmap
 
 - [x] IEC 60870-5-104 Server TCP
-- [x] IEC 60870-5-104 Client TCP
 - [ ] IEC 60870-5-104 Server TLS
-- [x] IEC 60870-5-104 Client TLS
+- [x] IEC 60870-5-104 Client TCP/TLS
 - [x] IEC 60870-5-101 Server (Serial, TCP)
 - [x] IEC 60870-5-101 Client (Serial, TCP)
 - [x] DNP3 Client (TCP, UDP, TLS, Serial)
@@ -35,7 +34,7 @@
 - [x] Docker Demo
 - [x] Windows Installer
 - [ ] Command Line Manager
-- [ ] RBAC (now under development)
+- [x] User auth/RBAC with web-based config tool
 - [ ] Web-based Configuration Manager (now under development)
 - [ ] Low-latency calculations
 - [ ] Advanced Alarms Processor
