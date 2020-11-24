@@ -40,6 +40,7 @@
 - [ ] Advanced Alarms Processor
 - [ ] InfluxDB Integration
 - [ ] Telegraf Integration
+- [ ] Kafka Integration
 - [x] PowerBI Integration (through PostgreSQL)
 - [ ] PowerBI Direct Integration
 - [ ] NodeRed Integration
