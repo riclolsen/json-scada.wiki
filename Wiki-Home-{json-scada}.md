@@ -45,3 +45,4 @@
 - [ ] PowerBI Direct Integration
 - [ ] NodeRed Integration
 - [ ] Metabase Integration
+- [ ] Alerta Integration (https://alerta.io/)
