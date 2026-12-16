@@ -23,7 +23,7 @@ The following files were used as context for generating this wiki page:
 
 The `modbus-go` module provides high-performance Go-based Modbus client (`MODBUS`), Modbus server (`MODBUS_SERVER`), and SunSpec client (`SUNSPEC`) protocol drivers for {json:scada}. Built on top of `go-modbus` and `go-sunspec`, these drivers replace legacy Node.js implementations while retaining exact configuration formats, command interfaces, environment variables, and protocol driver identifiers.
 
-Sources: [`src/modbus-go/AGENTS.md:1-12`](), [`src/modbus-go/README.md:1-15`]वीस
+Sources: [src/modbus-go/AGENTS.md:1-12](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/AGENTS.md#L1-L12), [src/modbus-go/README.md:1-15](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/README.md#L1-L15)
 
 ---
 
@@ -39,7 +39,7 @@ The `modbus-go` codebase is structured into specialized packages under `src/modb
 - `internal/sunspecapp`: The `SUNSPEC` client driver managing unit model chain discovery and automatic point mapping.
 - `internal/mbsec`: Security event generation, peer identification, and fingerprint hashing.
 
-Sources: [`src/modbus-go/AGENTS.md:38-60`](), [`src/modbus-go/README.md:16-24`]
+Sources: [src/modbus-go/AGENTS.md:38-60](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/AGENTS.md#L38-L60), [src/modbus-go/README.md:16-24](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/README.md#L16-L24)
 
 ---
 
@@ -49,9 +49,9 @@ The Modbus client polls remote devices, maps registers to {json:scada} realtime 
 
 ### Connection Lifecycle and Polling
 
-The client runs via `clientapp.Connection`, which manages endpoint failover across configured `ipAddresses`, interval-based polling, and integrity cycles (`giInterval`) [src/modbus-go/internal/clientapp/connection.go:60-94](). 
+The client runs via `clientapp.Connection`, which manages endpoint failover across configured `ipAddresses`, interval-based polling, and integrity cycles (`giInterval`) [src/modbus-go/internal/clientapp/connection.go:60-94](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/clientapp/connection.go#L60-L94).
 
-Read blocks are optimized via `PlanReads`, which merges adjacent tags into continuous register/coil reads separated by gaps no larger than `maxAddressGap` [src/modbus-go/internal/clientapp/connection.go:155-157](), [`src/modbus-go/internal/clientapp/clientapp_test.go:46-68`]().
+Read blocks are optimized via `PlanReads`, which merges adjacent tags into continuous register/coil reads separated by gaps no larger than `maxAddressGap` [src/modbus-go/internal/clientapp/connection.go:155-157](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/clientapp/connection.go#L155-L157), [src/modbus-go/internal/clientapp/clientapp_test.go:46-68](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/clientapp/clientapp_test.go#L46-L68).
 
 ```mermaid
 graph TD
@@ -61,11 +61,10 @@ graph TD
         C --> D["PollLoop"]
         D --> E["sourceDataUpdate"]
     end
-    
-    Sources: ["src/modbus-go/internal/clientapp/connection.go:104-111,155-163"]()
+
 ```
 
-Sources: [`src/modbus-go/cmd/modbusclient/README.md:37-83`](), [`src/modbus-go/internal/clientapp/connection.go:60-170`](), [`src/modbus-go/internal/clientapp/clientapp_test.go:46-68`]()
+Sources: [src/modbus-go/cmd/modbusclient/README.md:37-83](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/cmd/modbusclient/README.md#L37-L83), [src/modbus-go/internal/clientapp/connection.go:60-170](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/clientapp/connection.go#L60-L170), [src/modbus-go/internal/clientapp/clientapp_test.go:46-68](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/clientapp/clientapp_test.go#L46-L68)
 
 ---
 
@@ -75,7 +74,7 @@ The Modbus server exposes {json:scada} realtime tags to third-party Modbus maste
 
 ### Watcher Loop and Point Maps
 
-The server maintains a synchronized point map via `serverapp.Watcher`, which performs an initial full load from MongoDB collections followed by a live change stream listener on `realtimeData` [src/modbus-go/internal/serverapp/watcher.go:31-98]().
+The server maintains a synchronized point map via `serverapp.Watcher`, which performs an initial full load from MongoDB collections followed by a live change stream listener on `realtimeData` [src/modbus-go/internal/serverapp/watcher.go:31-98](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/serverapp/watcher.go#L31-L98).
 
 ```mermaid
 graph TD
@@ -85,11 +84,10 @@ graph TD
         W --> CS["Coll.Watch Pipeline"]
         CS -->|"ExtractTagDoc"| PM
     end
-    
-    Sources: ["src/modbus-go/internal/serverapp/watcher.go:31-98,141-157"]()
+
 ```
 
-Sources: [`src/modbus-go/cmd/modbusserver/README.md:41-83`](), [`src/modbus-go/internal/serverapp/watcher.go:31-157`]()
+Sources: [src/modbus-go/cmd/modbusserver/README.md:41-83](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/cmd/modbusserver/README.md#L41-L83), [src/modbus-go/internal/serverapp/watcher.go:31-157](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/serverapp/watcher.go#L31-L157)
 
 ---
 
@@ -99,11 +97,11 @@ The SunSpec driver discovers and polls SunSpec-compliant devices (such as solar 
 
 ### Discovery and Auto-Tagging
 
-Upon connection, the driver queries each configured `unitIds` to discover the complete model chain. When `autoCreateTags` is enabled, it automatically generates point configuration documents in MongoDB based on discovered models and points (`<model>[#n]/[<group>[i]/...]<point>`) [src/modbus-go/AGENTS.md:51-55]().
+Upon connection, the driver queries each configured `unitIds` to discover the complete model chain. When `autoCreateTags` is enabled, it automatically generates point configuration documents in MongoDB based on discovered models and points (`<model>[#n]/[<group>[i]/...]<point>`) [src/modbus-go/AGENTS.md:51-55](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/AGENTS.md#L51-L55).
 
-Values are published directly as whole `sourceDataUpdate` documents to allow data processors to consume them efficiently in correct sequence (`readSeq`) [src/modbus-go/AGENTS.md:51-55](), [`src/modbus-go/internal/sunspecapp/connection.go:124-126`]().
+Values are published directly as whole `sourceDataUpdate` documents to allow data processors to consume them efficiently in correct sequence (`readSeq`) [src/modbus-go/AGENTS.md:51-55](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/AGENTS.md#L51-L55), [src/modbus-go/internal/sunspecapp/connection.go:124-126](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/sunspecapp/connection.go#L124-L126).
 
-Sources: [`src/modbus-go/AGENTS.md:51-56`](), [`src/modbus-go/internal/sunspecapp/connection.go:80-130`](), [`src/modbus-go/README.md:20-24`]()
+Sources: [src/modbus-go/AGENTS.md:51-56](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/AGENTS.md#L51-L56), [src/modbus-go/internal/sunspecapp/connection.go:80-130](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/sunspecapp/connection.go#L80-L130), [src/modbus-go/README.md:20-24](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/README.md#L20-L24)
 
 ---
 
@@ -117,16 +115,16 @@ Tags reference Modbus data areas via `protocolSourceObjectAddress` (client) or `
 - `hr`: Holding Registers (FC3, FC6, FC16, FC22)
 - `ir`: Input Registers (FC4)
 
-Classic 1-based Modicon addresses (e.g., `40001`) are supported when `useModiconAddresses: true` is configured [src/modbus-go/README.md:83-100]().
+Classic 1-based Modicon addresses (e.g., `40001`) are supported when `useModiconAddresses: true` is configured [src/modbus-go/README.md:83-100](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/README.md#L83-L100).
 
 ### Byte Orders
 
-Wire registers are 16-bit big-endian words. Byte ordering can be explicitly appended to the ASDU type (e.g., `float32_cdab`, `int32_le`, `uint64_ghefcdab`) or inherit connection-level defaults (`byteOrder16`, `byteOrder32`, `byteOrder64`, `byteOrderStr`) [src/modbus-go/README.md:62-82]().
+Wire registers are 16-bit big-endian words. Byte ordering can be explicitly appended to the ASDU type (e.g., `float32_cdab`, `int32_le`, `uint64_ghefcdab`) or inherit connection-level defaults (`byteOrder16`, `byteOrder32`, `byteOrder64`, `byteOrderStr`) [src/modbus-go/README.md:62-82](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/README.md#L62-L82).
 
 ### Auto-Tag Creation
 
-The `clientapp.AutoCreateTags` function parses operator topic definitions (`"TAG_NAME|<area>:<offset>:<type[_byteorder]>[count]"`) and provisions missing database entries complete with initial data types, scaling factors (`kconv1: 1.0`, `kconv2: 0.0`), and boolean text definitions [src/modbus-go/internal/clientapp/autotag.go:36-77,118-212]().
+The `clientapp.AutoCreateTags` function parses operator topic definitions (`"TAG_NAME|<area>:<offset>:<type[_byteorder]>[count]"`) and provisions missing database entries complete with initial data types, scaling factors (`kconv1: 1.0`, `kconv2: 0.0`), and boolean text definitions [src/modbus-go/internal/clientapp/autotag.go:36-77,118-212](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/clientapp/autotag.go#L36-L77).
 
-Sources: [`src/modbus-go/README.md:44-100`](), [`src/modbus-go/internal/clientapp/autotag.go:36-212`]()
+Sources: [src/modbus-go/README.md:44-100](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/README.md#L44-L100), [src/modbus-go/internal/clientapp/autotag.go:36-212](https://github.com/riclolsen/json-scada/blob/master/src/modbus-go/internal/clientapp/autotag.go#L36-L212)
 
 ---

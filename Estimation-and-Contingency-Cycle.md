@@ -35,7 +35,7 @@ The following files were used as context for generating this wiki page:
 ### Purpose and Scope
 This document details the operational mechanics of the CIM-EMS cycle runner (`StudyCycle`), snapshot acquisition, state estimation adapters, transfer mechanisms, result publication to MongoDB (`realtimeData`), and active-standby redundancy arbitration within the JSON-SCADA CIM/CGMES Power Application Suite.
 
-Sources: [`src/cim-ems/CIM_EMS_PLAN.md:1-128`](), [`src/cim-ems/AGENTS.md:1-59`](), [`src/cim-ems/cim_ems/cycle.py:1-131`](), [`src/cim-ems/cim_ems/__main__.py:1-157`]()
+Sources: [src/cim-ems/CIM_EMS_PLAN.md:1-128](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/CIM_EMS_PLAN.md#L1-L128), [src/cim-ems/AGENTS.md:1-59](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/AGENTS.md#L1-L59), [src/cim-ems/cim_ems/cycle.py:1-131](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/cycle.py#L1-L131), [src/cim-ems/cim_ems/__main__.py:1-156](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/__main__.py#L1-L156)
 
 ---
 
@@ -55,7 +55,7 @@ graph TD
 ```
 *Figure 1: Architectural mapping of driver runtime processes to code components.*
 
-Sources: [`src/cim-ems/cim_ems/__main__.py:28-138`](), [`src/cim-ems/cim_ems/cycle.py:49-131`](), [`src/cim-ems/cim_ems/redundancy.py:31-114`]()
+Sources: [src/cim-ems/cim_ems/__main__.py:28-138](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/__main__.py#L28-L138), [src/cim-ems/cim_ems/cycle.py:49-131](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/cycle.py#L49-L131), [src/cim-ems/cim_ems/redundancy.py:31-113](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/redundancy.py#L31-L113)
 
 ---
 
@@ -74,7 +74,7 @@ graph TD
 ```
 *Figure 2: Data pipeline from raw database updates to snapshot assembly.*
 
-Sources: [`src/cim-ems/cim_ems/cache.py:84-151`](), [`src/cim-ems/cim_ems/cycle.py:88-102`]()
+Sources: [src/cim-ems/cim_ems/cache.py:84-151](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/cache.py#L84-L151), [src/cim-ems/cim_ems/cycle.py:88-102](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/cycle.py#L88-L102)
 
 ---
 
@@ -92,7 +92,7 @@ graph TD
 ```
 *Figure 3: Transfer mapping flow from PowSyBl network structures to Pandapower estimators.*
 
-Sources: [`src/cim-ems/cim_ems/estimation/transfer.py:39-75`](), [`src/cim-ems/cim_ems/cycle.py:123-124`]()
+Sources: [src/cim-ems/cim_ems/estimation/transfer.py:39-75](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/estimation/transfer.py#L39-L75), [src/cim-ems/cim_ems/cycle.py:123-124](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/cycle.py#L123-L124)
 
 ---
 
@@ -106,6 +106,6 @@ Calculated load flow, state estimation, and contingency metrics are published ba
 | Redundancy | `Redundancy` | `src/cim-ems/cim_ems/redundancy.py` | Handles active-standby leadership arbitration and keep-alive heartbeats |
 | Cache | `PointCache` | `src/cim-ems/cim_ems/cache.py` | Maintains an in-memory view of bound analog/digital telemetry |
 
-Sources: [`src/cim-ems/cim_ems/publish.py:62-130`](), [`src/cim-ems/cim_ems/redundancy.py:31-114`](), [`src/cim-ems/cim_ems/cache.py:49-151`]()
+Sources: [src/cim-ems/cim_ems/publish.py:62-130](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/publish.py#L62-L130), [src/cim-ems/cim_ems/redundancy.py:31-113](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/redundancy.py#L31-L113), [src/cim-ems/cim_ems/cache.py:49-151](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/cache.py#L49-L151)
 
 ---

@@ -33,7 +33,7 @@ The following files were used as context for generating this wiki page:
 
 This page catalogs the prebuilt SVG symbol libraries (`scada_lib_*.svg`) and interactive tutorial screens (`scada_anim_*.svg`) located in the `svg/` and `conf-templates/` directories. It details how inline JSON metadata embedded in `inkscape:label` attributes drives real-time visualization, animation, and interaction in the JSON-SCADA web interface via the SAGE display rendering engine.
 
-Sources: `[svg/AGENTS.md:1-46]`, `[conf-templates/AGENTS.md:1-43]()`
+Sources: [svg/AGENTS.md:1-45](https://github.com/riclolsen/json-scada/blob/master/svg/AGENTS.md#L1-L45), [conf-templates/AGENTS.md:1-43](https://github.com/riclolsen/json-scada/blob/master/conf-templates/AGENTS.md#L1-L43)
 
 ---
 
@@ -61,11 +61,9 @@ graph TD
     C --> D["inkscape:label clone map: %n=P102.RUNning"]
     D --> E["color attribute binder"]
     E --> F["Script evaluation: $W.Animate()"]
-
-    sub: "Sources: [conf-templates/scada_lib_oil_gas.svg:1-53](), [conf-templates/scada_lib_floor_plan.svg:1-55]()"
 ```
 
-Sources: `[conf-templates/scada_lib_oil_gas.svg:1-53]`, `[conf-templates/scada_lib_floor_plan.svg:1-55]()`
+Sources: [conf-templates/scada_lib_oil_gas.svg:1-53](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_lib_oil_gas.svg#L1-L53), [conf-templates/scada_lib_floor_plan.svg:1-55](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_lib_floor_plan.svg#L1-L55)
 
 ---
 
@@ -105,11 +103,9 @@ graph TD
     C -->|Navigation Link| D["scada_anim_04_charts.svg"]
     D -->|Navigation Link| E["scada_anim_05_actions.svg"]
     E -->|Navigation Link| F["scada_anim_06_views.svg"]
-
-    sub: "Sources: [conf-templates/scada_anim_01_signals.svg:1-62](), [conf-templates/scada_anim_02_motion.svg:1-74](), [conf-templates/scada_anim_03_data.svg:1-59](), [conf-templates/scada_anim_04_charts.svg:1-67](), [conf-templates/scada_anim_05_actions.svg:1-60](), [conf-templates/scada_anim_06_views.svg:1-65]()"
 ```
 
-Sources: `[conf-templates/scada_anim_01_signals.svg:1-62]`, `[conf-templates/scada_anim_02_motion.svg:1-74]`, `[conf-templates/scada_anim_03_data.svg:1-59]`, `[conf-templates/scada_anim_04_charts.svg:1-67]`, `[conf-templates/scada_anim_05_actions.svg:1-60]`, `[conf-templates/scada_anim_06_views.svg:1-65]()`
+Sources: [conf-templates/scada_anim_01_signals.svg:1-62](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_anim_01_signals.svg#L1-L62), [conf-templates/scada_anim_02_motion.svg:1-74](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_anim_02_motion.svg#L1-L74), [conf-templates/scada_anim_03_data.svg:1-59](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_anim_03_data.svg#L1-L59), [conf-templates/scada_anim_04_charts.svg:1-67](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_anim_04_charts.svg#L1-L67), [conf-templates/scada_anim_05_actions.svg:1-60](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_anim_05_actions.svg#L1-L60), [conf-templates/scada_anim_06_views.svg:1-65](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_anim_06_views.svg#L1-L65)
 
 ---
 
@@ -130,7 +126,7 @@ For complex data structures (such as OPC UA arrays or matrices), `!JSON` and `!S
 </g>
 ```
 
-Sources: `[svg/AGENTS.md:1-46]`, `[svg/opcua2_complex_data.svg:1-25]()`
+Sources: [svg/AGENTS.md:1-45](https://github.com/riclolsen/json-scada/blob/master/svg/AGENTS.md#L1-L45), [svg/opcua2_complex_data.svg:1-25](https://github.com/riclolsen/json-scada/blob/master/svg/opcua2_complex_data.svg#L1-L25)
 
 ---
 
@@ -144,8 +140,6 @@ graph TD
     ServerRealtimeAuth -->|Read Display File| SAGEEngine["AdminUI lib/sage/ Display Viewer"]
     SAGEEngine -->|Parse inkscape:label Metadata| DisplayParser["src/mcp-json-scada-db/tools/displays.ts"]
     DisplayParser -->|Extract Bound Tags & JSON Schema| MongoDB["realtimeData Collection"]
-
-    sub: "Sources: [svg/AGENTS.md:1-45]()"
 ```
 
 ```mermaid
@@ -153,10 +147,8 @@ graph TD
     SVGFile["svg/*.svg & conf-templates/*.svg"] -->|HTML Escaped JSON| InkscapeLabel["inkscape:label Attribute"]
     InkscapeLabel -->|Tag Binding & Clone Map| QuickJSSandbox["QuickJS Script Sandbox / Evaluation Context"]
     QuickJSSandbox -->|Execute Animation Script| DOMUpdate["DOM Element Transformation"]
-
-    sub: "Sources: [svg/AGENTS.md:1-45](), [conf-templates/scada_lib_oil_gas.svg:45-55]()"
 ```
 
-Sources: `[svg/AGENTS.md:1-46]`, `[conf-templates/scada_lib_oil_gas.svg:45-55]()`
+Sources: [svg/AGENTS.md:1-45](https://github.com/riclolsen/json-scada/blob/master/svg/AGENTS.md#L1-L45), [conf-templates/scada_lib_oil_gas.svg:45-55](https://github.com/riclolsen/json-scada/blob/master/conf-templates/scada_lib_oil_gas.svg#L45-L55)
 
 ---

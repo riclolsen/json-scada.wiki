@@ -34,11 +34,11 @@ The following files were used as context for generating this wiki page:
 
 ## Purpose and Scope
 
-This page provides a comprehensive technical catalog of the Model Context Protocol (MCP) server modules implemented in `{json:scada}` (`mcp-json-scada-db`). The MCP server enables AI models and external agents to securely inspect database collections, query realtime and historical points, dispatch control commands, manage project lifecycle elements, and interact with IEC 61131 soft-PLC runtimes. 
+This page provides a comprehensive technical catalog of the Model Context Protocol (MCP) server modules implemented in `{json:scada}` (`mcp-json-scada-db`). The MCP server enables AI models and external agents to securely inspect database collections, query realtime and historical points, dispatch control commands, manage project lifecycle elements, and interact with IEC 61131 soft-PLC runtimes.
 
 The server supports both `stdio` and HTTP (stateless) transports, integrating directly with MongoDB via `ConnectionManager` for read-only telemetry and delegating administrative and write operations to the `server_realtime_auth` AdminUI API via `AdminApiClient`.
 
-Sources: `src/mcp-json-scada-db/README.md:1-66` [src/mcp-json-scada-db/README.md](), `src/mcp-json-scada-db/AGENTS.md:1-37` [src/mcp-json-scada-db/AGENTS.md](), `src/mcp-json-scada-db/src/mcp-server.ts:73-128` [src/mcp-json-scada-db/src/mcp-server.ts]()
+Sources: [src/mcp-json-scada-db/README.md:1-66](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/README.md#L1-L66), [src/mcp-json-scada-db/AGENTS.md:1-37](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/AGENTS.md#L1-L37), [src/mcp-json-scada-db/src/mcp-server.ts:73-128](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/mcp-server.ts#L73-L128)
 
 ---
 
@@ -58,7 +58,7 @@ graph TD
         Server["buildServer() in src/mcp-server.ts"]
         CM["ConnectionManager in connection-manager.ts"]
         AA["AdminApiClient in admin-api.ts"]
-        
+
         subgraph "Read Path"
             PT["search_points / get_point in points.ts"]
             QT["query_collection in collections.ts"]
@@ -78,7 +78,7 @@ graph TD
     Server --> QT
     Server --> CT
     Server --> IT
-    
+
     PT -->|"Direct Query"| CM
     QT -->|"Direct Query"| CM
     CM --> DB
@@ -86,8 +86,6 @@ graph TD
     CT -->|"Queue Command / Write"| CM
     IT -->|"HTTP Invoke"| AA
     AA --> API
-
-    Sources: "src/mcp-json-scada-db/src/mcp-server.ts:89-128" [src/mcp-json-scada-db/src/mcp-server.ts](), "src/mcp-json-scada-db/AGENTS.md:27-30" [src/mcp-json-scada-db/AGENTS.md]()
 ```
 
 ---
@@ -120,7 +118,7 @@ graph TD
         QC["query_collection() in collections.ts"]
         DC["describe_collection() in inspect.ts"]
         GDS["get_database_schema() in inspect.ts"]
-        
+
         CM["ConnectionManager"]
         DB[(MongoDB)]
     end
@@ -134,11 +132,9 @@ graph TD
     QC --> CM
     DC --> CM
     CM --> DB
-
-    Sources: "src/mcp-json-scada-db/src/tools/collections.ts:46-121" [src/mcp-json-scada-db/src/tools/collections.ts](), "src/mcp-json-scada-db/src/tools/inspect.ts:31-181" [src/mcp-json-scada-db/src/tools/inspect.ts]()
 ```
 
-Sources: `src/mcp-json-scada-db/src/tools/collections.ts:46-121` [src/mcp-json-scada-db/src/tools/collections.ts](), `src/mcp-json-scada-db/src/tools/inspect.ts:31-181` [src/mcp-json-scada-db/src/tools/inspect.ts]()
+Sources: [src/mcp-json-scada-db/src/tools/collections.ts:46-121](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/collections.ts#L46-L121), [src/mcp-json-scada-db/src/tools/inspect.ts:31-181](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/inspect.ts#L31-L181)
 
 ---
 
@@ -153,7 +149,7 @@ The points module allows agents to discover and inspect telemetry and control po
   * Inputs: `tag` (optional string), `pointKey` (optional number).
   * Outputs: Full JSON document representing the point.
 
-Sources: `src/mcp-json-scada-db/src/tools/points.ts:45-156` [src/mcp-json-scada-db/src/tools/points.ts]()
+Sources: [src/mcp-json-scada-db/src/tools/points.ts:45-156](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/points.ts#L45-L156)
 
 ---
 
@@ -165,7 +161,7 @@ The commands module handles command dispatching to control points (`origin: comm
   * Inputs: `tag` (string), `value` (number), `username` (optional string), `waitSeconds` (integer, 0–10, default 3).
   * Outputs: Text confirmation including queue ID, delivery status, and audit note.
 
-Sources: `src/mcp-json-scada-db/src/tools/commands.ts:29-192` [src/mcp-json-scada-db/src/tools/commands.ts]()
+Sources: [src/mcp-json-scada-db/src/tools/commands.ts:29-192](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/commands.ts#L29-L192)
 
 ---
 
@@ -177,7 +173,7 @@ These modules expose historical timeseries data, active alarms, Sequence of Even
 * **Alarm Tools (`tools/alarms.ts`)**: Query active/unacknowledged alarms and SOE events (`alarmsData`, `soeData`).
 * **Status Tools (`tools/status.ts`)**: Inspect process instances, protocol driver runtimes, and system health diagnostics.
 
-Sources: `src/mcp-json-scada-db/src/tools/history.ts` [src/mcp-json-scada-db/src/tools/history.ts](), `src/mcp-json-scada-db/src/tools/status.ts` [src/mcp-json-scada-db/src/tools/status.ts]()
+Sources: [src/mcp-json-scada-db/src/tools/history.ts](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/history.ts), [src/mcp-json-scada-db/src/tools/status.ts](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/status.ts)
 
 ---
 
@@ -189,7 +185,7 @@ The displays module reads, validates, and manages SCADA SVG displays and their a
 * **`save_display`**: Validates and writes display markup via the AdminUI API.
 * **`get_svg_scada_skill`**: Returns parsing rules and binding syntax guides for SCADA SVG markup.
 
-Sources: `src/mcp-json-scada-db/src/tools/displays.ts` [src/mcp-json-scada-db/src/tools/displays.ts](), `src/mcp-json-scada-db/src/tools/skills.ts:110-165` [src/mcp-json-scada-db/src/tools/skills.ts]()
+Sources: [src/mcp-json-scada-db/src/tools/displays.ts](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/displays.ts), [src/mcp-json-scada-db/src/tools/skills.ts:110-165](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/skills.ts#L110-L165)
 
 ---
 
@@ -200,7 +196,7 @@ Project and configuration tools manage system-wide assets, user roles, protocol 
 * **Project Tools (`tools/project.ts`)**: Export and import complete SCADA projects.
 * **Driver & Connection Tools (`tools/drivers.ts`, `tools/connections.ts`)**: Create, update, and inspect protocol driver instances and connection topologies.
 
-Sources: `src/mcp-json-scada-db/src/tools/project.ts` [src/mcp-json-scada-db/src/tools/project.ts](), `src/mcp-json-scada-db/src/tools/drivers.ts` [src/mcp-json-scada-db/src/tools/drivers.ts]()
+Sources: [src/mcp-json-scada-db/src/tools/project.ts](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/project.ts), [src/mcp-json-scada-db/src/tools/drivers.ts](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/drivers.ts)
 
 ---
 
@@ -214,6 +210,6 @@ The IEC 61131 tools interface with the soft-PLC runtime backend (`iec61131.contr
 * **`iec61131_save_project`**: Saves working drafts or new project definitions.
 * **`iec61131_deploy`**: Deploys validated project versions to target soft-PLC driver connections.
 
-Sources: `src/mcp-json-scada-db/src/tools/iec61131.ts:1-599` [src/mcp-json-scada-db/src/tools/iec61131.ts](), `src/server_realtime_auth/app/controllers/iec61131.controller.js` [src/server_realtime_auth/app/controllers/iec61131.controller.js]()
+Sources: [src/mcp-json-scada-db/src/tools/iec61131.ts:1-598](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/tools/iec61131.ts#L1-L598), [src/server_realtime_auth/app/controllers/iec61131.controller.js](https://github.com/riclolsen/json-scada/blob/master/src/server_realtime_auth/app/controllers/iec61131.controller.js)
 
 ---

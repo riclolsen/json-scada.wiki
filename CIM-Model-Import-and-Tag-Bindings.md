@@ -39,9 +39,9 @@ This document covers the Common Information Model (CIM) / Common Grid Model Exch
 ---
 
 ### 1. CGMES Model Import and Validation Pipeline
-The CIM-EMS module ingests CGMES 2.4.15 package archives (zip files) containing XML profiles (EQ, SSH, SV, TP). Version detection and ingestion are handled using PyPowSyBl bindings [src/cim-ems/cim_ems/models/importer.py:60-86]().
+The CIM-EMS module ingests CGMES 2.4.15 package archives (zip files) containing XML profiles (EQ, SSH, SV, TP). Version detection and ingestion are handled using PyPowSyBl bindings [src/cim-ems/cim_ems/models/importer.py:60-86](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/models/importer.py#L60-L86).
 
-Pinned parameters are applied during import to disable boundary conversion and node-breaker to bus-breaker simplification, ensuring structural fidelity [src/cim-ems/cim_ems/models/importer.py:12-16](). 
+Pinned parameters are applied during import to disable boundary conversion and node-breaker to bus-breaker simplification, ensuring structural fidelity [src/cim-ems/cim_ems/models/importer.py:12-16](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/models/importer.py#L12-L16).
 
 ```mermaid
 graph TD
@@ -56,28 +56,28 @@ graph TD
     style A fill:none
     style G fill:none
 ```
-Sources: `src/cim-ems/cim_ems/models/importer.py`
+Sources: [src/cim-ems/cim_ems/models/importer.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/models/importer.py)
 
-The validation routine (`validate`) inspects the loaded network for unsupported component classes (e.g., VSC converters, 3-winding transformers), zero-impedance lines/transformers, synchronous component islands, and executes a base-case AC load flow using `pypowsybl.loadflow.run_ac` [src/cim-ems/cim_ems/models/importer.py:108-151]().
+The validation routine (`validate`) inspects the loaded network for unsupported component classes (e.g., VSC converters, 3-winding transformers), zero-impedance lines/transformers, synchronous component islands, and executes a base-case AC load flow using `pypowsybl.loadflow.run_ac` [src/cim-ems/cim_ems/models/importer.py:108-151](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/models/importer.py#L108-L151).
 
-Sources: `src/cim-ems/cim_ems/models/importer.py`
+Sources: [src/cim-ems/cim_ems/models/importer.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/models/importer.py)
 
 ---
 
 ### 2. Topology Processing and Network Representation
-Loaded network objects are accessed through PyPowSyBl table extractors (`_tables`) mapping substations, voltage levels, lines, transformers, switches, generators, and loads [src/cim-ems/cim_ems/models/importer.py:89-105](). 
+Loaded network objects are accessed through PyPowSyBl table extractors (`_tables`) mapping substations, voltage levels, lines, transformers, switches, generators, and loads [src/cim-ems/cim_ems/models/importer.py:89-105](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/models/importer.py#L89-L105).
 
-Topology analysis evaluates bus connectivity, open/closed switch statuses, and islanding counts across synchronous components [src/cim-ems/cim_ems/models/importer.py:133-136](). These network structures provide the underlying state matrices required for subsequent state estimation and power flow calculations.
+Topology analysis evaluates bus connectivity, open/closed switch statuses, and islanding counts across synchronous components [src/cim-ems/cim_ems/models/importer.py:133-136](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/models/importer.py#L133-L136). These network structures provide the underlying state matrices required for subsequent state estimation and power flow calculations.
 
-Sources: `src/cim-ems/cim_ems/models/importer.py`, `src/cim-ems/cim_ems/bindings/proposal.py`
+Sources: [src/cim-ems/cim_ems/models/importer.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/models/importer.py), [src/cim-ems/cim_ems/bindings/proposal.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/proposal.py)
 
 ---
 
 ### 3. Binding Proposals and Versioned Storage
-Binding proposals automatically associate real-time SCADA points (`realtimeData`) with CIM network elements (such as switches and analog measurements). 
+Binding proposals automatically associate real-time SCADA points (`realtimeData`) with CIM network elements (such as switches and analog measurements).
 
 #### Tokenization and Scoring
-Tag descriptions and identifiers are tokenized using `tokens(text)` which extracts lower-case alphanumeric sub-parts and whole-word markers [src/cim-ems/cim_ems/bindings/proposal.py:20-27](). Matching utilizes the Dice coefficient with order-aware boost criteria (`_best`) to score candidate tags against equipment labels [src/cim-ems/cim_ems/bindings/proposal.py:30-107]().
+Tag descriptions and identifiers are tokenized using `tokens(text)` which extracts lower-case alphanumeric sub-parts and whole-word markers [src/cim-ems/cim_ems/bindings/proposal.py:20-27](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/proposal.py#L20-L27). Matching utilizes the Dice coefficient with order-aware boost criteria (`_best`) to score candidate tags against equipment labels [src/cim-ems/cim_ems/bindings/proposal.py:30-107](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/proposal.py#L30-L107).
 
 ```mermaid
 graph TD
@@ -93,26 +93,26 @@ graph TD
     style A fill:none
     style G fill:none
 ```
-Sources: `src/cim-ems/cim_ems/bindings/proposal.py`
+Sources: [src/cim-ems/cim_ems/bindings/proposal.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/proposal.py)
 
 #### Versioned Binding Storage
-Approved or proposed bindings are stored as versioned document sets in the `cimMeasurementBindings` collection [src/cim-ems/cim_ems/bindings/store.py:1-13]() via `save_revision(db, model_id, bindings, user)` [src/cim-ems/cim_ems/bindings/store.py:13-33](). Revisions prevent empty binding submissions [src/cim-ems/cim_ems/bindings/store.py:19-20]() and filter out circular dependencies where CIM-EMS output points feed back into the estimator (`drop_own_points`) [src/cim-ems/cim_ems/bindings/store.py:64-71]().
+Approved or proposed bindings are stored as versioned document sets in the `cimMeasurementBindings` collection [src/cim-ems/cim_ems/bindings/store.py:1-13](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/store.py#L1-L13) via `save_revision(db, model_id, bindings, user)` [src/cim-ems/cim_ems/bindings/store.py:13-33](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/store.py#L13-L33). Revisions prevent empty binding submissions [src/cim-ems/cim_ems/bindings/store.py:19-20](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/store.py#L19-L20) and filter out circular dependencies where CIM-EMS output points feed back into the estimator (`drop_own_points`) [src/cim-ems/cim_ems/bindings/store.py:64-71](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/store.py#L64-L71).
 
-Sources: `src/cim-ems/cim_ems/bindings/proposal.py`, `src/cim-ems/cim_ems/bindings/store.py`
+Sources: [src/cim-ems/cim_ems/bindings/proposal.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/proposal.py), [src/cim-ems/cim_ems/bindings/store.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/bindings/store.py)
 
 ---
 
 ### 4. Export Tooling and Round-Trip Validation
-The module supports exporting network models back into CGMES format via `export_cgmes` [src/cim-ems/cim_ems/export.py:20-22]() using profile parameters `EQ,SSH,SV,TP` [src/cim-ems/cim_ems/export.py:14-17]().
+The module supports exporting network models back into CGMES format via `export_cgmes` [src/cim-ems/cim_ems/export.py:20-22](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/export.py#L20-L22) using profile parameters `EQ,SSH,SV,TP` [src/cim-ems/cim_ems/export.py:14-17](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/export.py#L14-L17).
 
-Round-trip fidelity testing (`round_trip`) exports the network, re-imports it, runs load flow calculations on both models, and compares element counts, switch states, active power ($P$), and reactive power ($Q$) values against defined tolerances [src/cim-ems/cim_ems/export.py:35-80](). Boundary files from source packages are preserved during round-trips via `_add_boundary` [src/cim-ems/cim_ems/export.py:27-33]().
+Round-trip fidelity testing (`round_trip`) exports the network, re-imports it, runs load flow calculations on both models, and compares element counts, switch states, active power ($P$), and reactive power ($Q$) values against defined tolerances [src/cim-ems/cim_ems/export.py:35-80](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/export.py#L35-L80). Boundary files from source packages are preserved during round-trips via `_add_boundary` [src/cim-ems/cim_ems/export.py:27-33](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/export.py#L27-L33).
 
-Sources: `src/cim-ems/cim_ems/export.py`
+Sources: [src/cim-ems/cim_ems/export.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/export.py)
 
 ---
 
 ### 5. CimEmsTab Admin Interface and Study Requests
-The administrative interface backend (`cimEms.controller.js`) handles model management, binding revisions, artifact tracking, and asynchronous study requests (`cimStudyRequests`) [src/server_realtime_auth/app/controllers/cimEms.controller.js:18-41]().
+The administrative interface backend (`cimEms.controller.js`) handles model management, binding revisions, artifact tracking, and asynchronous study requests (`cimStudyRequests`) [src/server_realtime_auth/app/controllers/cimEms.controller.js:18-41](https://github.com/riclolsen/json-scada/blob/master/src/server_realtime_auth/app/controllers/cimEms.controller.js#L18-L41).
 
 ```mermaid
 graph TD
@@ -127,11 +127,11 @@ graph TD
     style A fill:none
     style G fill:none
 ```
-Sources: `src/server_realtime_auth/app/controllers/cimEms.controller.js`, `src/cim-ems/cim_ems/api.py`
+Sources: [src/server_realtime_auth/app/controllers/cimEms.controller.js](https://github.com/riclolsen/json-scada/blob/master/src/server_realtime_auth/app/controllers/cimEms.controller.js), [src/cim-ems/cim_ems/api.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/api.py)
 
 #### Request Routing and Security
-All administrative endpoints require authentication (`checkToken`) and authorization (`hasCimEngineering`) for mutation actions [src/server_realtime_auth/app/controllers/cimEms.controller.js:22-23](). Supported request actions include `activate`, `rollback`, `proposeBindings`, `listElements`, `saveBindings`, and `rerun` [src/server_realtime_auth/app/controllers/cimEms.controller.js:49-56](). Pending request queues are rate-limited per user (`MAX_PENDING_PER_USER`) to prevent driver overload [src/server_realtime_auth/app/controllers/cimEms.controller.js:125-156]().
+All administrative endpoints require authentication (`checkToken`) and authorization (`hasCimEngineering`) for mutation actions [src/server_realtime_auth/app/controllers/cimEms.controller.js:22-23](https://github.com/riclolsen/json-scada/blob/master/src/server_realtime_auth/app/controllers/cimEms.controller.js#L22-L23). Supported request actions include `activate`, `rollback`, `proposeBindings`, `listElements`, `saveBindings`, and `rerun` [src/server_realtime_auth/app/controllers/cimEms.controller.js:49-56](https://github.com/riclolsen/json-scada/blob/master/src/server_realtime_auth/app/controllers/cimEms.controller.js#L49-L56). Pending request queues are rate-limited per user (`MAX_PENDING_PER_USER`) to prevent driver overload [src/server_realtime_auth/app/controllers/cimEms.controller.js:125-156](https://github.com/riclolsen/json-scada/blob/master/src/server_realtime_auth/app/controllers/cimEms.controller.js#L125-L156).
 
-Sources: `src/server_realtime_auth/app/controllers/cimEms.controller.js`, `src/cim-ems/cim_ems/api.py`
+Sources: [src/server_realtime_auth/app/controllers/cimEms.controller.js](https://github.com/riclolsen/json-scada/blob/master/src/server_realtime_auth/app/controllers/cimEms.controller.js), [src/cim-ems/cim_ems/api.py](https://github.com/riclolsen/json-scada/blob/master/src/cim-ems/cim_ems/api.py)
 
 ---

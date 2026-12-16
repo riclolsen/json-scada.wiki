@@ -37,30 +37,30 @@ The following files were used as context for generating this wiki page:
 
 ## Purpose and Scope
 
-The ICCP/TASE.2 driver package provides Inter-Control Center Communications Protocol (ICCP, standardized as IEC 60870-6 / TASE.2) client and server services for the JSON-SCADA platform `[src/iccp/AGENTS.md:1-5]`. Written in Go, it enables interoperability and secure real-time data exchange with utility control center systems, balancing clients, servers, bilateral tables, data sets, transfer sets, and transport configurations `[src/iccp/AGENTS.md:1-5]`, `[src/iccp/iccp-server/README.md:1-29]()`.
+The ICCP/TASE.2 driver package provides Inter-Control Center Communications Protocol (ICCP, standardized as IEC 60870-6 / TASE.2) client and server services for the JSON-SCADA platform [src/iccp/AGENTS.md:1-5](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L1-L5). Written in Go, it enables interoperability and secure real-time data exchange with utility control center systems, balancing clients, servers, bilateral tables, data sets, transfer sets, and transport configurations [src/iccp/AGENTS.md:1-5](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L1-L5), [src/iccp/iccp-server/README.md:1-29](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L1-L29).
 
-Sources: `[src/iccp/AGENTS.md:1-5]()`, `[src/iccp/iccp-server/README.md:1-29]()`
+Sources: [src/iccp/AGENTS.md:1-5](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L1-L5), [src/iccp/iccp-server/README.md:1-29](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L1-L29)
 
 ---
 
 ## Architecture and Sub-Projects
 
 The ICCP package is divided into two primary independent standalone microservices alongside a core protocol library:
-- `iccp-client/`: Initiates connections to remote ICCP servers, publishes incoming updates to MongoDB, and processes command queues `[src/iccp/AGENTS.md:18-19]`, `[src/iccp/iccp-client/main.go:162-171]()`.
-- `iccp-server/`: Exposes real-time SCADA data from MongoDB to remote ICCP clients, handling bilateral table enforcement and transfer sets `[src/iccp/AGENTS.md:20]`, `[src/iccp/iccp-server/README.md:11-37]()`.
-- `tase2/`: The underlying proprietary TASE.2 communication library (closed-source, native Go) `[src/iccp/AGENTS.md:21]`.
+- `iccp-client/`: Initiates connections to remote ICCP servers, publishes incoming updates to MongoDB, and processes command queues [src/iccp/AGENTS.md:18-19](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L18-L19), [src/iccp/iccp-client/main.go:162-171](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-client/main.go#L162-L171).
+- `iccp-server/`: Exposes real-time SCADA data from MongoDB to remote ICCP clients, handling bilateral table enforcement and transfer sets [src/iccp/AGENTS.md:20](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L20), [src/iccp/iccp-server/README.md:11-37](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L11-L37).
+- `tase2/`: The underlying proprietary TASE.2 communication library (closed-source, native Go) [src/iccp/AGENTS.md:21](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L21).
 
-Sources: `[src/iccp/AGENTS.md:18-21]`, `[src/iccp/iccp-server/README.md:11-37]`, `[src/iccp/iccp-client/main.go:162-171]()`
+Sources: [src/iccp/AGENTS.md:18-21](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L18-L21), [src/iccp/iccp-server/README.md:11-37](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L11-L37), [src/iccp/iccp-client/main.go:162-171](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-client/main.go#L162-L171)
 
 ---
 
 ## Configuration Format
 
-Both drivers read their runtime parameters, protocol driver instance parameters, and connection definitions from MongoDB collections (`protocolDriverInstances` and `protocolConnections`) as well as global JSON configurations `[src/iccp/iccp-server/config.go:39-97]`, `[src/iccp/iccp-server/README.md:40-116]()`.
+Both drivers read their runtime parameters, protocol driver instance parameters, and connection definitions from MongoDB collections (`protocolDriverInstances` and `protocolConnections`) as well as global JSON configurations [src/iccp/iccp-server/config.go:39-97](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/config.go#L39-L97), [src/iccp/iccp-server/README.md:40-116](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L40-L116).
 
 ### Driver Instance Model
 
-An instance configuration document in `protocolDriverInstances` defines runtime settings, active node lists, and logging levels `[src/iccp/iccp-server/README.md:40-60]()`:
+An instance configuration document in `protocolDriverInstances` defines runtime settings, active node lists, and logging levels [src/iccp/iccp-server/README.md:40-60](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L40-L60):
 
 ```javascript
 db.protocolDriverInstances.insert({
@@ -73,11 +73,11 @@ db.protocolDriverInstances.insert({
 });
 ```
 
-The corresponding Go type `protocolDriverInstance` matches this schema `[src/iccp/iccp-server/config.go:58-69]()`.
+The corresponding Go type `protocolDriverInstance` matches this schema [src/iccp/iccp-server/config.go:58-69](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/config.go#L58-L69).
 
 ### Protocol Connection Model
 
-Connection settings define TCP bindings, AP Titles, AE qualifiers, security credentials, and bilateral table parameters in `protocolConnections` `[src/iccp/iccp-server/config.go:71-97]`, `[src/iccp/iccp-server/README.md:61-116]()`:
+Connection settings define TCP bindings, AP Titles, AE qualifiers, security credentials, and bilateral table parameters in `protocolConnections` [src/iccp/iccp-server/config.go:71-97](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/config.go#L71-L97), [src/iccp/iccp-server/README.md:61-116](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L61-L116):
 
 ```javascript
 db.protocolConnections.insert({
@@ -107,27 +107,27 @@ db.protocolConnections.insert({
 });
 ```
 
-Sources: `[src/iccp/iccp-server/config.go:39-97]`, `[src/iccp/iccp-server/README.md:40-116]()`
+Sources: [src/iccp/iccp-server/config.go:39-97](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/config.go#L39-L97), [src/iccp/iccp-server/README.md:40-116](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L40-L116)
 
 ---
 
 ## Bilateral Tables, Data Sets, and Transfer Sets
 
-ICCP data exchange is organized around bilateral tables, Named Variable Lists (NVLs / Data Sets), and Data Set Transfer Sets (DSTS) `[src/iccp/iccp-server/README.md:25-29]()`:
+ICCP data exchange is organized around bilateral tables, Named Variable Lists (NVLs / Data Sets), and Data Set Transfer Sets (DSTS) [src/iccp/iccp-server/README.md:25-29](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L25-L29):
 
-- **Domains & Tags**: Domains are mapped dynamically from the `group1` property of tags found in the `realtimeData` MongoDB collection `[src/iccp/iccp-server/README.md:15-18]()`.
-- **Topics Isolation**: The `topics` array restricts exposed tags and control points per connection. When `remoteApTitle` is specified, bilateral table rules are strictly enforced for discovery, reads, and writes `[src/iccp/iccp-server/README.md:102]()`.
-- **Transfer Sets**: Supports periodic, integrity, and change-based (report-by-exception) reporting groups to push live updates to clients when change stream events trigger `[src/iccp/iccp-server/README.md:28-29]()`.
+- **Domains & Tags**: Domains are mapped dynamically from the `group1` property of tags found in the `realtimeData` MongoDB collection [src/iccp/iccp-server/README.md:15-18](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L15-L18).
+- **Topics Isolation**: The `topics` array restricts exposed tags and control points per connection. When `remoteApTitle` is specified, bilateral table rules are strictly enforced for discovery, reads, and writes [src/iccp/iccp-server/README.md:102](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L102).
+- **Transfer Sets**: Supports periodic, integrity, and change-based (report-by-exception) reporting groups to push live updates to clients when change stream events trigger [src/iccp/iccp-server/README.md:28-29](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L28-L29).
 
-Sources: `[src/iccp/iccp-server/README.md:15-29]`, `[src/iccp/iccp-server/README.md:102]()`
+Sources: [src/iccp/iccp-server/README.md:15-29](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L15-L29), [src/iccp/iccp-server/README.md:102](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/README.md#L102)
 
 ---
 
 ## Prebuilt Binaries and Repository Policy
 
-Because the `tase2` underlying communication library is proprietary and closed-source, prebuilt binaries for client and server (`iccp-client.exe`, `iccp-server.exe`, `iccp-client-linux-amd64`, `iccp-server-linux-amd64`, `iccp-client-linux-arm64`, `iccp-server-linux-arm64`) are committed directly to the repository `[src/iccp/AGENTS.md:24]`. Installers deploy these binaries directly, while development builds check and compile via standalone modules (`GOWORK=off`) `[src/iccp/AGENTS.md:24-25]`.
+Because the `tase2` underlying communication library is proprietary and closed-source, prebuilt binaries for client and server (`iccp-client.exe`, `iccp-server.exe`, `iccp-client-linux-amd64`, `iccp-server-linux-amd64`, `iccp-client-linux-arm64`, `iccp-server-linux-arm64`) are committed directly to the repository [src/iccp/AGENTS.md:24](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L24). Installers deploy these binaries directly, while development builds check and compile via standalone modules (`GOWORK=off`) [src/iccp/AGENTS.md:24-25](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L24-L25).
 
-Sources: `[src/iccp/AGENTS.md:24-25]`
+Sources: [src/iccp/AGENTS.md:24-25](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L24-L25)
 
 ---
 
@@ -151,7 +151,7 @@ graph TD
 ```
 *Figure 1: Data flow architecture bridging MongoDB collections and `tase2` code entities.*
 
-Sources: `[src/iccp/AGENTS.md:11]`, `[src/iccp/iccp-server/main.go:121-193]`, `[src/iccp/iccp-client/main.go:117-172]()`
+Sources: [src/iccp/AGENTS.md:11](https://github.com/riclolsen/json-scada/blob/master/src/iccp/AGENTS.md#L11), [src/iccp/iccp-server/main.go:121-193](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/main.go#L121-L193), [src/iccp/iccp-client/main.go:117-172](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-client/main.go#L117-L172)
 
 ---
 
@@ -173,6 +173,6 @@ graph TD
 ```
 *Figure 2: Code entity relationship mapping for server registries, active clients, and runtimes.*
 
-Sources: `[src/iccp/iccp-server/main.go:53-119]`, `[src/iccp/iccp-client/main.go:55-88]`, `[src/iccp/iccp-client/main.go:203-207]()`
+Sources: [src/iccp/iccp-server/main.go:53-119](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-server/main.go#L53-L119), [src/iccp/iccp-client/main.go:55-88](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-client/main.go#L55-L88), [src/iccp/iccp-client/main.go:203-207](https://github.com/riclolsen/json-scada/blob/master/src/iccp/iccp-client/main.go#L203-L207)
 
 ---

@@ -24,13 +24,13 @@ The following files were used as context for generating this wiki page:
 
 
 
-The purpose of this page is to provide a high-level overview of the core application components that form the backbone of the JSON-SCADA platform [src/AGENTS.md:1-10](). These components manage the continuous lifecycle of real-time industrial data from ingestion and processing to alarm generation, historical archiving, and user interaction [src/mcp-json-scada-db/README.md:1-15]().
+The purpose of this page is to provide a high-level overview of the core application components that form the backbone of the JSON-SCADA platform [src/AGENTS.md:1-10](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L1-L10). These components manage the continuous lifecycle of real-time industrial data from ingestion and processing to alarm generation, historical archiving, and user interaction [src/mcp-json-scada-db/README.md:1-15](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/README.md#L1-L15).
 
 As a parent page, this section summarizes each core sub-system and links to dedicated child pages for deep technical details.
 
 ### System Overview Diagram
 
-The following diagram illustrates the relationship between the core services and the shared data hubs (`realtimeData` in MongoDB and historical storage in PostgreSQL/TimescaleDB) [src/AGENTS.md:1-35]().
+The following diagram illustrates the relationship between the core services and the shared data hubs (`realtimeData` in MongoDB and historical storage in PostgreSQL/TimescaleDB) [src/AGENTS.md:1-35](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L1-L35).
 
 **Core Service Interactions**
 ```mermaid
@@ -60,53 +60,53 @@ graph TD
     SRA -->|"Read/Write"| MDB
     SRA -->|"Query"| PG
 ```
-Sources: [src/AGENTS.md:1-35](), [src/mcp-json-scada-db/AGENTS.md:1-20]()
+Sources: [src/AGENTS.md:1-35](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L1-L35), [src/mcp-json-scada-db/AGENTS.md:1-20](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/AGENTS.md#L1-L20)
 
 ---
 
 ## Realtime Server and Authentication
 
-The `server_realtime_auth` service serves as the primary gateway for user interaction, web interfaces, and external API integrations [src/AGENTS.md:54-54](). It provides an OPC-UA inspired JSON API, GraphQL endpoints, and WebSocket support alongside JWT authentication and optional LDAP integration [src/AGENTS.md:54-54]().
+The `server_realtime_auth` service serves as the primary gateway for user interaction, web interfaces, and external API integrations [src/AGENTS.md:54](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L54). It provides an OPC-UA inspired JSON API, GraphQL endpoints, and WebSocket support alongside JWT authentication and optional LDAP integration [src/AGENTS.md:54](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L54).
 
 For details, see [Realtime Server and Authentication](/riclolsen/json-scada/wiki/Realtime-Server-and-Authentication).
 
-Sources: [src/AGENTS.md:54-54](), [src/mcp-json-scada-db/AGENTS.md:25-30]()
+Sources: [src/AGENTS.md:54](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L54), [src/mcp-json-scada-db/AGENTS.md:25-30](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/AGENTS.md#L25-L30)
 
 ---
 
 ## Data Processors
 
-Data processing across the platform is handled by reactive and cyclic services designed to transform, evaluate, and compute operational data [src/AGENTS.md:55-60](). The primary change stream engine watches MongoDB collections to execute value scaling, conversion routines, and batch updates [src/AGENTS.md:59-60]().
+Data processing across the platform is handled by reactive and cyclic services designed to transform, evaluate, and compute operational data [src/AGENTS.md:55-60](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L55-L60). The primary change stream engine watches MongoDB collections to execute value scaling, conversion routines, and batch updates [src/AGENTS.md:59-60](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L59-L60).
 
 For details, see [Data Processors](/riclolsen/json-scada/wiki/Data-Processors).
 
-Sources: [src/AGENTS.md:55-60](), [src/mcp-json-scada-db/src/jsonscada/system-tags.ts:18-22]()
+Sources: [src/AGENTS.md:55-60](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L55-L60), [src/mcp-json-scada-db/src/jsonscada/system-tags.ts:18-22](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/jsonscada/system-tags.ts#L18-L22)
 
 ---
 
 ## Alarm System
 
-The alarm system handles real-time limit checking, Sequence of Events (SOE) recording, acknowledgment tracking, and audible alerts [src/mcp-json-scada-db/README.md:12-15](). It evaluates multi-level thresholds and coordinates priority handling across the platform, utilizing capped collections for event tracing [src/mcp-json-scada-db/src/jsonscada/system-tags.ts:90-110]().
+The alarm system handles real-time limit checking, Sequence of Events (SOE) recording, acknowledgment tracking, and audible alerts [src/mcp-json-scada-db/README.md:12-15](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/README.md#L12-L15). It evaluates multi-level thresholds and coordinates priority handling across the platform, utilizing capped collections for event tracing [src/mcp-json-scada-db/src/jsonscada/system-tags.ts:90-110](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/jsonscada/system-tags.ts#L90-L110).
 
 For details, see [Alarm System](/riclolsen/json-scada/wiki/Alarm-System).
 
-Sources: [src/mcp-json-scada-db/README.md:12-15](), [src/mcp-json-scada-db/src/jsonscada/system-tags.ts:90-110]()
+Sources: [src/mcp-json-scada-db/README.md:12-15](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/README.md#L12-L15), [src/mcp-json-scada-db/src/jsonscada/system-tags.ts:90-110](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/src/jsonscada/system-tags.ts#L90-L110)
 
 ---
 
 ## Historian and Data Retention
 
-JSON-SCADA implements a dual-database design where MongoDB handles real-time tag states while PostgreSQL combined with TimescaleDB manages long-term historical time-series data [src/AGENTS.md:58-62](). The data processor forwards records using dead-band logic and queued batch writers to optimize performance [src/AGENTS.md:62-62]().
+JSON-SCADA implements a dual-database design where MongoDB handles real-time tag states while PostgreSQL combined with TimescaleDB manages long-term historical time-series data [src/AGENTS.md:58-62](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L58-L62). The data processor forwards records using dead-band logic and queued batch writers to optimize performance [src/AGENTS.md:62](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L62).
 
 For details, see [Historian and Data Retention](/riclolsen/json-scada/wiki/Historian-and-Data-Retention).
 
-Sources: [src/AGENTS.md:58-62](), [src/mcp-json-scada-db/AGENTS.md:1-10]()
+Sources: [src/AGENTS.md:58-62](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L58-L62), [src/mcp-json-scada-db/AGENTS.md:1-10](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/AGENTS.md#L1-L10)
 
 ---
 
 ## Component-to-Code Mapping
 
-This diagram maps logical system roles to specific code entities and source files within the codebase, bridging natural language architecture concepts to concrete code identifiers [src/AGENTS.md:46-70]().
+This diagram maps logical system roles to specific code entities and source files within the codebase, bridging natural language architecture concepts to concrete code identifiers [src/AGENTS.md:46-70](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L46-L70).
 
 **Component to Code Mapping**
 ```mermaid
@@ -136,6 +136,6 @@ graph LR
     CSDP_F -->|"Insert History"| PG_TAB_HIST
     CALC -->|"Read/Write"| MDB_COLL_RT
 ```
-Sources: [src/AGENTS.md:46-70](), [src/mcp-json-scada-db/AGENTS.md:25-40]()
+Sources: [src/AGENTS.md:46-70](https://github.com/riclolsen/json-scada/blob/master/src/AGENTS.md#L46-L70), [src/mcp-json-scada-db/AGENTS.md:25-40](https://github.com/riclolsen/json-scada/blob/master/src/mcp-json-scada-db/AGENTS.md#L25-L40)
 
 ---

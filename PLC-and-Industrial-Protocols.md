@@ -50,21 +50,21 @@ The following files were used as context for generating this wiki page:
 
 
 
-This page covers the specialized protocol drivers within JSON-SCADA that interface with Programmable Logic Controllers (PLCs), Remote Terminal Units (RTUs), and substation automation equipment. These drivers leverage mature industry libraries such as Apache PLC4X, libiec61850, libplctag, and go-iecp5 to provide high-performance connectivity across diverse industrial hardware ecosystems `[src/plc4j-client/pom.xml:30-31](), [src/iec61850/iec61850_client/README.md:1-5]()`.
+This page covers the specialized protocol drivers within JSON-SCADA that interface with Programmable Logic Controllers (PLCs), Remote Terminal Units (RTUs), and substation automation equipment. These drivers leverage mature industry libraries such as Apache PLC4X, libiec61850, libplctag, and go-iecp5 to provide high-performance connectivity across diverse industrial hardware ecosystems [src/plc4j-client/pom.xml:30-31](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/pom.xml#L30-L31), [src/iec61850/iec61850_client/README.md:1-5](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/README.md#L1-L5).
 
 ---
 
 ## PLC4X Client (Java)
 
-The PLC4X driver is a generic PLC protocol interface implemented in Java using the **Apache PLC4X (PLC4J)** reference libraries `[src/plc4j-client/pom.xml:30-31]()`. It communicates with various PLCs using a unified API, supporting Modbus (TCP/RTU/ASCII), Siemens S7, ADS, OPC UA, KNXnet/IP, and EtherNet/IP (Logix) `[src/plc4j-client/README.md:10-10]()`.
+The PLC4X driver is a generic PLC protocol interface implemented in Java using the **Apache PLC4X (PLC4J)** reference libraries [src/plc4j-client/pom.xml:30-31](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/pom.xml#L30-L31). It communicates with various PLCs using a unified API, supporting Modbus (TCP/RTU/ASCII), Siemens S7, ADS, OPC UA, KNXnet/IP, and EtherNet/IP (Logix) [src/plc4j-client/README.md:10](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/README.md#L10).
 
 ### Implementation and Data Flow
-The core service is orchestrated by `org.jsonscada.plc4jclient.Plc4jClient`, which initializes configuration loading, an independent redundancy thread, a MongoDB bulk writer (`MongoWriter`), and periodic connection scan tasks `[src/plc4j-client/AGENTS.md:15-20](), [src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java:77-144]()`. 
-- **Commands Processing**: The `CommandsWatcher` class monitors the `commandsQueue` collection via a MongoDB change stream, dispatching asynchronous `PlcWriteRequest` operations to connected PLCs `[src/plc4j-client/AGENTS.md:17-17]()`.
-- **Auto-Tagging**: When `autoCreateTags` is enabled, `AutoTagCreator` automatically populates the `realtimeData` collection using unique ID ranges allocated per connection number `[src/plc4j-client/AGENTS.md:20-20]()`.
-- **Endianness Conversion**: `EndianUtils` handles byte-swapping (`LITTLE_ENDIAN`, `BIG_ENDIAN`, `REV_ENDIAN`) during data extraction `[src/plc4j-client/AGENTS.md:46-46]()`.
+The core service is orchestrated by `org.jsonscada.plc4jclient.Plc4jClient`, which initializes configuration loading, an independent redundancy thread, a MongoDB bulk writer (`MongoWriter`), and periodic connection scan tasks [src/plc4j-client/AGENTS.md:15-20](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/AGENTS.md#L15-L20), [src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java:77-144](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java#L77-L144).
+- **Commands Processing**: The `CommandsWatcher` class monitors the `commandsQueue` collection via a MongoDB change stream, dispatching asynchronous `PlcWriteRequest` operations to connected PLCs [src/plc4j-client/AGENTS.md:17](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/AGENTS.md#L17).
+- **Auto-Tagging**: When `autoCreateTags` is enabled, `AutoTagCreator` automatically populates the `realtimeData` collection using unique ID ranges allocated per connection number [src/plc4j-client/AGENTS.md:20](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/AGENTS.md#L20).
+- **Endianness Conversion**: `EndianUtils` handles byte-swapping (`LITTLE_ENDIAN`, `BIG_ENDIAN`, `REV_ENDIAN`) during data extraction [src/plc4j-client/AGENTS.md:46](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/AGENTS.md#L46).
 
-Sources: `[src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java:77-144]`, `[src/plc4j-client/AGENTS.md:15-28]()`
+Sources: [src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java:77-144](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java#L77-L144), [src/plc4j-client/AGENTS.md:15-28](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/AGENTS.md#L15-L28)
 
 ### PLC4X Code Entity Mapping
 
@@ -87,20 +87,20 @@ graph TD
     B -.-> E
     C -.-> H
 ```
-Sources: `[src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java:48-144]`, `[src/plc4j-client/AGENTS.md:15-28]()`
+Sources: [src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java:48-144](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/src/main/java/org/jsonscada/plc4jclient/Plc4jClient.java#L48-L144), [src/plc4j-client/AGENTS.md:15-28](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/AGENTS.md#L15-L28)
 
 ---
 
 ## IEC 61850 Client
 
-The IEC 61850 driver provides integration with modern substation automation Intelligent Electronic Devices (IEDs) using the **MMS (Manufacturing Message Specification)** protocol over TCP/IP or TLS. It is implemented in Go on top of the `go-iec61850` library `[src/iec61850/iec61850_client/README.md:1-5]()`.
+The IEC 61850 driver provides integration with modern substation automation Intelligent Electronic Devices (IEDs) using the **MMS (Manufacturing Message Specification)** protocol over TCP/IP or TLS. It is implemented in Go on top of the `go-iec61850` library [src/iec61850/iec61850_client/README.md:1-5](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/README.md#L1-L5).
 
 ### Implementation Details
-- **Connection Loop & Association**: `connectionLoop` and `runConnection` manage TCP/TLS sessions, automatically handling reconnections and periodic integrity polling (`giInterval`) `[src/iec61850/iec61850_client/connection.go:42-149]()`.
-- **Server Model Discovery**: `discoverServer` walks the ACSI logical device and logical node directories to discover Data Objects, Data Sets, and Report Control Blocks (Buffered `BRCB` and Unbuffered `URCB`) `[src/iec61850/iec61850_client/README.md:85-86]()`.
-- **Report-Based Acquisition**: The report handlers process incoming spontaneous reports, converting them into tag values and queueing them for MongoDB updates `[src/iec61850/iec61850_client/README.md:13]()`.
+- **Connection Loop & Association**: `connectionLoop` and `runConnection` manage TCP/TLS sessions, automatically handling reconnections and periodic integrity polling (`giInterval`) [src/iec61850/iec61850_client/connection.go:42-149](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/connection.go#L42-L149).
+- **Server Model Discovery**: `discoverServer` walks the ACSI logical device and logical node directories to discover Data Objects, Data Sets, and Report Control Blocks (Buffered `BRCB` and Unbuffered `URCB`) [src/iec61850/iec61850_client/README.md:85-86](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/README.md#L85-L86).
+- **Report-Based Acquisition**: The report handlers process incoming spontaneous reports, converting them into tag values and queueing them for MongoDB updates [src/iec61850/iec61850_client/README.md:13](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/README.md#L13).
 
-Sources: `[src/iec61850/iec61850_client/README.md:1-15]`, `[src/iec61850/iec61850_client/connection.go:42-149]()`
+Sources: [src/iec61850/iec61850_client/README.md:1-15](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/README.md#L1-L15), [src/iec61850/iec61850_client/connection.go:42-149](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/connection.go#L42-L149)
 
 ### IEC 61850 Code Entity Mapping
 
@@ -122,7 +122,7 @@ graph TD
     B -.-> F
     G -.-> C
 ```
-Sources: `[src/iec61850/iec61850_client/connection.go:42-65]`, `[src/iec61850/iec61850_client/README.md:1-15]()`
+Sources: [src/iec61850/iec61850_client/connection.go:42-65](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/connection.go#L42-L65), [src/iec61850/iec61850_client/README.md:1-15](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/README.md#L1-L15)
 
 ---
 
@@ -134,20 +134,20 @@ The PLCTags driver uses **libplctag.NET** wrappers to communicate via EtherNet/I
 - **Supported Controllers**: Allen-Bradley ControlLogix, CompactLogix, MicroLogix, PLC5, SLC500, and Omron NX/NJ series.
 - **Scan Handling**: The `PlcScanHandler` class manages cyclic data acquisition tasks, mapping PLC tags to JSON-SCADA `realtimeData` documents using `protocolSourceObjectAddress` fields.
 
-Sources: `[src/plc4j-client/README.md:10-12]()`
+Sources: [src/plc4j-client/README.md:10-12](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/README.md#L10-L12)
 
 ---
 
 ## IEC 60870-5-101 Serial Driver
 
-The IEC 60870-5-101 driver is the serial and unbalanced-line counterpart to the IEC 104 protocol driver, implemented in Go using `go-iecp5` `[src/iec60870-5/README.md:1-18]()`.
+The IEC 60870-5-101 driver is the serial and unbalanced-line counterpart to the IEC 104 protocol driver, implemented in Go using `go-iecp5` [src/iec60870-5/README.md:1-18](https://github.com/riclolsen/json-scada/blob/master/src/iec60870-5/README.md#L1-L18).
 
 ### Configuration and Transport
-- **Serial Settings**: Supports configuration parameters such as `portName` (e.g., `/dev/ttyS0` or `COM3`), `baudRate`, `parity`, and `stopBits` `[src/iec60870-5/cmd/iec101server/README.md:77-81]()`.
-- **TCP Serial Tunneling**: When `portName` is specified as a `host:port` string with a numeric port, the driver routes FT1.2 frames over a TCP terminal server connection `[src/iec60870-5/README.md:121-125]()`.
-- **Addressing & Commands**: Uses Common Address (CA) and Information Object Addresses (IOA) matching the standard JSON-SCADA data model schemas `[src/iec60870-5/README.md:96-104]()`.
+- **Serial Settings**: Supports configuration parameters such as `portName` (e.g., `/dev/ttyS0` or `COM3`), `baudRate`, `parity`, and `stopBits` [src/iec60870-5/cmd/iec101server/README.md:77-81](https://github.com/riclolsen/json-scada/blob/master/src/iec60870-5/cmd/iec101server/README.md#L77-L81).
+- **TCP Serial Tunneling**: When `portName` is specified as a `host:port` string with a numeric port, the driver routes FT1.2 frames over a TCP terminal server connection [src/iec60870-5/README.md:121-125](https://github.com/riclolsen/json-scada/blob/master/src/iec60870-5/README.md#L121-L125).
+- **Addressing & Commands**: Uses Common Address (CA) and Information Object Addresses (IOA) matching the standard JSON-SCADA data model schemas [src/iec60870-5/README.md:96-104](https://github.com/riclolsen/json-scada/blob/master/src/iec60870-5/README.md#L96-L104).
 
-Sources: `[src/iec60870-5/README.md:1-127]`, `[src/iec60870-5/cmd/iec101server/README.md:1-92]()`
+Sources: [src/iec60870-5/README.md:1-127](https://github.com/riclolsen/json-scada/blob/master/src/iec60870-5/README.md#L1-L127), [src/iec60870-5/cmd/iec101server/README.md:1-92](https://github.com/riclolsen/json-scada/blob/master/src/iec60870-5/cmd/iec101server/README.md#L1-L92)
 
 ---
 
@@ -160,6 +160,6 @@ Sources: `[src/iec60870-5/README.md:1-127]`, `[src/iec60870-5/cmd/iec101server/R
 | **PLCTags** | CIP / EtherNet/IP | .NET (`libplctag`) | Ethernet CIP | Allen-Bradley & Omron cyclic scanning |
 | **IEC60870-5-101** | IEC 60870-5-101 | Go (`iec101client`) | Serial / TCP (FT1.2) | Unbalanced link mode, general interrogation, time-sync |
 
-Sources: `[src/iec60870-5/README.md:11-18]`, `[src/iec61850/iec61850_client/README.md:3-8]`, `[src/plc4j-client/pom.xml:25-31]()`
+Sources: [src/iec60870-5/README.md:11-18](https://github.com/riclolsen/json-scada/blob/master/src/iec60870-5/README.md#L11-L18), [src/iec61850/iec61850_client/README.md:3-8](https://github.com/riclolsen/json-scada/blob/master/src/iec61850/iec61850_client/README.md#L3-L8), [src/plc4j-client/pom.xml:25-31](https://github.com/riclolsen/json-scada/blob/master/src/plc4j-client/pom.xml#L25-L31)
 
 ---

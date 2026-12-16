@@ -36,9 +36,9 @@ This page details the implementation, architecture, data flow, key classes, and 
 
 ## 1. Core Architecture and Parsing (`SageEngine`)
 
-The `SageEngine` class is defined in `src/AdminUI/src/lib/sage/sageEngine.js` [src/AdminUI/src/lib/sage/sageEngine.js:74-2044](). It acts as the controller for SVG synoptic displays rendered within the Display Viewer (`src/AdminUI/src/components/DisplayViewerPage.vue`) [src/AdminUI/src/components/DisplayViewerPage.vue:1-151]() and preview overlays (`src/AdminUI/src/components/SVGPreviewPage.vue`) [src/AdminUI/src/components/SVGPreviewPage.vue:1-56]().
+The `SageEngine` class is defined in `src/AdminUI/src/lib/sage/sageEngine.js` [src/AdminUI/src/lib/sage/sageEngine.js:74-2044](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L74-L2044). It acts as the controller for SVG synoptic displays rendered within the Display Viewer (`src/AdminUI/src/components/DisplayViewerPage.vue`) [src/AdminUI/src/components/DisplayViewerPage.vue:1-151](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/components/DisplayViewerPage.vue#L1-L151) and preview overlays (`src/AdminUI/src/components/SVGPreviewPage.vue`) [src/AdminUI/src/components/SVGPreviewPage.vue:1-56](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/components/SVGPreviewPage.vue#L1-L56).
 
-When a screen is loaded, the engine fetches the SVG source, parses XML nodes, extracts Inkscape label attributes (`inkscape:label`) containing tag and animation definitions, aggregates referenced point keys, and initializes polling loops through the shared OPC client (`src/AdminUI/src/lib/opcClient`) [src/AdminUI/src/lib/sage/sageEngine.js:16-133]().
+When a screen is loaded, the engine fetches the SVG source, parses XML nodes, extracts Inkscape label attributes (`inkscape:label`) containing tag and animation definitions, aggregates referenced point keys, and initializes polling loops through the shared OPC client (`src/AdminUI/src/lib/opcClient`) [src/AdminUI/src/lib/sage/sageEngine.js:16-133](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L16-L133).
 
 ### Diagram: SAGE Engine Initialization & Parsing Pipeline
 ```mermaid
@@ -55,7 +55,7 @@ graph TD
         G --> H["opc.readPoints() in src/AdminUI/src/lib/opcClient"]
     end
 ```
-*Sources: `src/AdminUI/src/lib/sage/sageEngine.js:74-133`, `src/AdminUI/src/lib/opcClient`*
+*Sources: [src/AdminUI/src/lib/sage/sageEngine.js:74-133](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L74-L133), `src/AdminUI/src/lib/opcClient`*
 
 ---
 
@@ -63,8 +63,8 @@ graph TD
 
 The engine resolves dynamic values using specialized prefix protocols embedded within element labels:
 
-*   **JSON Path Expressions (`!JSON` / `$J`)**: Extracts structured members from a point's `valueJson` payload. Syntax is parsed via `src/AdminUI/src/lib/sage/sageJson.js` and mirrored in the MCP server `src/mcp-json-scada-db/src/jsonscada/json-path.ts` [src/AdminUI/AdminUI/src/lib/sage/sageEngine.js:24-106]().
-*   **String Selector Expressions (`!STR` / `$S`)**: Extracts segments from a point's `valueString` property. Parsed via `src/AdminUI/src/lib/sage/sageStr.js` and mirrored in `src/mcp-json-scada-db/src/jsonscada/str-select.ts` [src/AdminUI/src/lib/sage/sageEngine.js:25-106]().
+*   **JSON Path Expressions (`!JSON` / `$J`)**: Extracts structured members from a point's `valueJson` payload. Syntax is parsed via `src/AdminUI/src/lib/sage/sageJson.js` and mirrored in the MCP server `src/mcp-json-scada-db/src/jsonscada/json-path.ts` [src/AdminUI/src/lib/sage/sageEngine.js:24-106](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L24-L106).
+*   **String Selector Expressions (`!STR` / `$S`)**: Extracts segments from a point's `valueString` property. Parsed via `src/AdminUI/src/lib/sage/sageStr.js` and mirrored in `src/mcp-json-scada-db/src/jsonscada/str-select.ts` [src/AdminUI/src/lib/sage/sageEngine.js:25-106](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L25-L106).
 
 ```javascript
 // Example script API context setup for tag access inside SageEngine
@@ -72,22 +72,22 @@ this._V = proxy((st) => (st ? st.value : 0))
 this._$J = (t, path) => this.getJson(t, path)
 this._$S = (t, sel) => this.getStr(t, sel)
 ```
-*Sources: `src/AdminUI/src/lib/sage/sageEngine.js:138-166`, `src/AdminUI/src/lib/sage/sageJson.js`, `src/AdminUI/src/lib/sage/sageStr.js`*
+*Sources: [src/AdminUI/src/lib/sage/sageEngine.js:138-166](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L138-L166), [src/AdminUI/src/lib/sage/sageJson.js](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageJson.js), [src/AdminUI/src/lib/sage/sageStr.js](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageStr.js)*
 
 ---
 
 ## 3. Animation and Visualization Subsystems
 
-`SageEngine` mutates SVG DOM attributes based on realtime updates. It handles color interpolation, scaling bars, rotation transforms, opacities, and SMIL animations [src/AdminUI/src/lib/sage/sageEngine.js:39-72]().
+`SageEngine` mutates SVG DOM attributes based on realtime updates. It handles color interpolation, scaling bars, rotation transforms, opacities, and SMIL animations [src/AdminUI/src/lib/sage/sageEngine.js:39-72](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L39-L72).
 
 ### Animation Functions and Chart Integrations
 
 | Subsystem | Source Module | Role & Implementation |
 | :--- | :--- | :--- |
-| **Color Mixing** | `src/AdminUI/src/lib/sage/sageEngine.js` | Linear RGB interpolation (`rgbMix`) for smooth state transitions [src/AdminUI/src/lib/sage/sageEngine.js:59-72]() |
-| **SMIL Helper** | `src/AdminUI/src/lib/sage/sageEngine.js` | Dynamic `<animate>` tag injection and removal (`animateEl`, `removeAnimateEl`) [src/AdminUI/src/lib/sage/sageEngine.js:40-57]() |
-| **Charts & Radar** | `src/AdminUI/src/lib/sage/sageCharts.js` | Radar and arc chart initialization and rendering (`initRadarChart`, `drawRadar`, `initArcChart`, `drawArc`) [src/AdminUI/src/lib/sage/sageEngine.js:20-20]() |
-| **Vega Integration** | `src/AdminUI/src/lib/sage/sageVega.js` | Embedded declarative Vega and Vega-Lite charts [src/AdminUI/package.json:17-18]() |
+| **Color Mixing** | `src/AdminUI/src/lib/sage/sageEngine.js` | Linear RGB interpolation (`rgbMix`) for smooth state transitions [src/AdminUI/src/lib/sage/sageEngine.js:59-72](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L59-L72) |
+| **SMIL Helper** | `src/AdminUI/src/lib/sage/sageEngine.js` | Dynamic `<animate>` tag injection and removal (`animateEl`, `removeAnimateEl`) [src/AdminUI/src/lib/sage/sageEngine.js:40-57](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L40-L57) |
+| **Charts & Radar** | `src/AdminUI/src/lib/sage/sageCharts.js` | Radar and arc chart initialization and rendering (`initRadarChart`, `drawRadar`, `initArcChart`, `drawArc`) [src/AdminUI/src/lib/sage/sageEngine.js:20](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L20) |
+| **Vega Integration** | `src/AdminUI/src/lib/sage/sageVega.js` | Embedded declarative Vega and Vega-Lite charts [src/AdminUI/package.json:17-18](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/package.json#L17-L18) |
 
 ### Diagram: Animation and Visualization Code Mapping
 ```mermaid
@@ -103,16 +103,16 @@ graph TD
         M --> Q["drawRadar() in src/AdminUI/src/lib/sage/sageCharts.js"]
     end
 ```
-*Sources: `src/AdminUI/src/lib/sage/sageEngine.js:40-72`, `src/AdminUI/src/lib/sage/sageCharts.js`, `src/AdminUI/src/lib/sage/sageVega.js`*
+*Sources: [src/AdminUI/src/lib/sage/sageEngine.js:40-72](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L40-L72), [src/AdminUI/src/lib/sage/sageCharts.js](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageCharts.js), [src/AdminUI/src/lib/sage/sageVega.js](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageVega.js)*
 
 ---
 
 ## 4. Specialized UI Components (`AlarmBoxPanel`)
 
-The embedded alarm box component (`AlarmBoxPanel`) is implemented in `src/AdminUI/src/lib/sage/sageAlarmBox.js` [src/AdminUI/src/lib/sage/sageAlarmBox.js:27-124](). It displays the current substation's alarmed points in a compact overlay anchored at the top-right corner of the Display Viewer [src/AdminUI/src/lib/sage/sageAlarmBox.js:1-13]().
+The embedded alarm box component (`AlarmBoxPanel`) is implemented in `src/AdminUI/src/lib/sage/sageAlarmBox.js` [src/AdminUI/src/lib/sage/sageAlarmBox.js:27-124](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageAlarmBox.js#L27-L124). It displays the current substation's alarmed points in a compact overlay anchored at the top-right corner of the Display Viewer [src/AdminUI/src/lib/sage/sageAlarmBox.js:1-13](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageAlarmBox.js#L1-L13).
 
-*   **Hover Expansion**: Collapses to ~42px height (`COLLAPSED_PX`) and expands on mouseover to ~150px (`EXPANDED_PX`) [src/AdminUI/src/lib/sage/sageAlarmBox.js:24-67]().
-*   **Click Interactivity**: Rows listen for click events, resolving point keys to trigger `onOpenPoint` inspection dialogs [src/AdminUI/src/lib/sage/sageAlarmBox.js:100-105]().
+*   **Hover Expansion**: Collapses to ~42px height (`COLLAPSED_PX`) and expands on mouseover to ~150px (`EXPANDED_PX`) [src/AdminUI/src/lib/sage/sageAlarmBox.js:24-67](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageAlarmBox.js#L24-L67).
+*   **Click Interactivity**: Rows listen for click events, resolving point keys to trigger `onOpenPoint` inspection dialogs [src/AdminUI/src/lib/sage/sageAlarmBox.js:100-105](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageAlarmBox.js#L100-L105).
 
 ```javascript
 // AlarmBoxPanel container initialization excerpt
@@ -128,18 +128,18 @@ Object.assign(box.style, {
   transition: 'max-height 0.15s ease',
 })
 ```
-*Sources: `src/AdminUI/src/lib/sage/sageAlarmBox.js:27-73`, `src/AdminUI/src/lib/sage/sageEngine.js:95-99`*
+*Sources: [src/AdminUI/src/lib/sage/sageAlarmBox.js:27-73](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageAlarmBox.js#L27-L73), [src/AdminUI/src/lib/sage/sageEngine.js:95-99](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L95-L99)*
 
 ---
 
 ## 5. Time Machine Replay and QuickJS Script Sandbox
 
 ### Time Machine Replay
-`SageEngine` supports historical data replay via `this.timeMachine` and `this.tmTime` flags [src/AdminUI/src/lib/sage/sageEngine.js:124-125](). When active, realtime WebSocket polling is suspended, and the engine queries historical time-series slices to drive screen animations at past timestamps.
+`SageEngine` supports historical data replay via `this.timeMachine` and `this.tmTime` flags [src/AdminUI/src/lib/sage/sageEngine.js:124-125](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L124-L125). When active, realtime WebSocket polling is suspended, and the engine queries historical time-series slices to drive screen animations at past timestamps.
 
 ### QuickJS Script Sandbox
-Screen-authored scripts and `!EVAL` expressions execute inside a secured ECMAScript runtime environment powered by QuickJS WebAssembly bindings (`@jitl/quickjs-singlefile-browser-release-sync` and `quickjs-emscripten-core`) [src/AdminUI/package.json:11-15](). This sandboxes arbitrary user-written display logic, ensuring safe evaluation without exposing the host browser DOM directly to untrusted screen code.
+Screen-authored scripts and `!EVAL` expressions execute inside a secured ECMAScript runtime environment powered by QuickJS WebAssembly bindings (`@jitl/quickjs-singlefile-browser-release-sync` and `quickjs-emscripten-core`) [src/AdminUI/package.json:11-15](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/package.json#L11-L15). This sandboxes arbitrary user-written display logic, ensuring safe evaluation without exposing the host browser DOM directly to untrusted screen code.
 
-*Sources: `src/AdminUI/src/lib/sage/sageEngine.js:124-133`, `src/AdminUI/package.json:11-15`*
+*Sources: [src/AdminUI/src/lib/sage/sageEngine.js:124-133](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L124-L133), [src/AdminUI/package.json:11-15](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/package.json#L11-L15)*
 
 ---

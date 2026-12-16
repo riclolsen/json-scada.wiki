@@ -53,10 +53,10 @@ async function invoke(body, timeoutMs = 3000, controller = new AbortController()
   }
 }
 ```
-*Sources: [src/AdminUI/src/lib/opcClient.js:43-56]()*
+*Sources: [src/AdminUI/src/lib/opcClient.js:43-56](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/opcClient.js#L43-L56)*
 
 Responses are validated using `isValidResponse()`, ensuring matching request handles and expected service IDs, while session security is enforced via `checkAccessDenied()`, which triggers authentication redirects when status codes indicate `BadUserAccessDenied`, `BadIdentityTokenInvalid`, or `BadIdentityTokenRejected`.
-*Sources: [src/AdminUI/src/lib/opcClient.js:58-83]()*
+*Sources: [src/AdminUI/src/lib/opcClient.js:58-83](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/opcClient.js#L58-L83)*
 
 ```mermaid
 graph TD
@@ -76,7 +76,7 @@ graph TD
   style C fill:#fff,stroke:#000,stroke-width:1px
   style F fill:#fff,stroke:#000,stroke-width:1px
 ```
-*Sources: [src/AdminUI/src/lib/opcClient.js:43-83]*
+*Sources: [src/AdminUI/src/lib/opcClient.js:43-83](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/opcClient.js#L43-L83)*
 
 ---
 
@@ -104,18 +104,18 @@ export async function getGroup1List() {
   ...
 }
 ```
-*Sources: [src/AdminUI/src/lib/opcClient.js:87-117]()*
+*Sources: [src/AdminUI/src/lib/opcClient.js:87-117](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/opcClient.js#L87-L117)*
 
 ### Content Filtering and Normalization
 
 When querying points for tabular or alarm viewers, `buildContentFilter()` constructs OPC filter expressions based on station, bay, and alarm state parameters using `OpcFilterOperator.Equals` and `OpcOperand` attributes.
-*Sources: [src/AdminUI/src/lib/opcClient.js:121-138]()*
+*Sources: [src/AdminUI/src/lib/opcClient.js:121-138](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/opcClient.js#L121-L138)*
 
 Raw OPC read results are converted into structured viewer records via `normalizePoint()`. This function evaluates value types, quality codes, alarm bitmasks (`Flags`), and out-of-range thresholds:
 - **Quality Evaluation**: Marks points with `Flags.FAILED` if quality is not `OpcStatusCodes.Good`.
 - **Analog & Digital Formatting**: Formats floating-point numbers with unit suffixes or maps boolean values to `stateTextTrue` / `stateTextFalse`.
 - **Qualifier String Construction**: Generates compact qualification markers reflecting priority, alarm latching (`L`), persistent state (`P`), annotations (`A`), disabled alarms (`I`), events (`E`), frozen values (`U`), substitution (`M`), and source timestamp validity (`T`).
-*Sources: [src/AdminUI/src/lib/opcClient.js:164-214]()*
+*Sources: [src/AdminUI/src/lib/opcClient.js:164-214](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/opcClient.js#L164-L214)*
 
 ```mermaid
 graph TD
@@ -136,7 +136,7 @@ graph TD
   style NP fill:#fff,stroke:#000,stroke-width:1px
   style GRD fill:#fff,stroke:#000,stroke-width:1px
 ```
-*Sources: [src/AdminUI/src/lib/opcClient.js:121-214]*
+*Sources: [src/AdminUI/src/lib/opcClient.js:121-214](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/opcClient.js#L121-L214)*
 
 ---
 
@@ -150,7 +150,7 @@ The `PointInfoDialog.vue` component provides operators with detailed point inspe
 - **Manual Substitution**: Supports substituting analog values or toggling digital states (`canSubstitute`), writing overrides directly back to the server.
 - **Command Dialog Sub-Component**: Integrated command execution dialogs supporting digital, analog, and string commands with confirmation, cooldown timers, and execution tracking (`executeCommand`).
 
-*Sources: [src/AdminUI/src/components/PointInfoDialog.vue:1-104]()*
+*Sources: [src/AdminUI/src/components/PointInfoDialog.vue:1-104](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/components/PointInfoDialog.vue#L1-L104)*
 
 ```mermaid
 graph TD
@@ -174,7 +174,7 @@ graph TD
   style CMD fill:#fff,stroke:#000,stroke-width:1px
   style INV fill:#fff,stroke:#000,stroke-width:1px
 ```
-*Sources: [src/AdminUI/src/components/PointInfoDialog.vue:1-104](), [src/AdminUI/src/lib/opcClient.js:141-152]*
+*Sources: [src/AdminUI/src/components/PointInfoDialog.vue:1-104](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/components/PointInfoDialog.vue#L1-L104), [src/AdminUI/src/lib/opcClient.js:141-152](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/opcClient.js#L141-L152)*
 
 ---
 
@@ -189,7 +189,7 @@ Custom developments (such as `advanced_dashboard`, `basic_bargraph`, and `transf
 - **`OpcServiceCode`**: Identifiers for read, write, history read, and metadata requests (`ReadRequest`, `WriteRequest`, `HistoryReadRequest`).
 - **`OpcAttributeId`**: Identifiers for node attributes including standard OPC attributes and JSON-SCADA extensions (`ExtendedGroup1`, `ExtendedAlarmEventsAck`, `ExtendedBlockingAnnotation`).
 
-*Sources: [src/custom-developments/advanced_dashboard/src/lib/scadaOpcApi.ts:1-160]()*
+*Sources: [src/custom-developments/advanced_dashboard/src/lib/scadaOpcApi.ts:1-160](https://github.com/riclolsen/json-scada/blob/master/src/custom-developments/advanced_dashboard/src/lib/scadaOpcApi.ts#L1-L160)*
 
 ---
 
@@ -203,7 +203,7 @@ To ensure high-performance rendering in virtualized grid viewers (tabular, alarm
 - **`benchmark-alarms.mjs`**: Mocks alarm list endpoints (`/Invoke/auth/listAlarms`) to benchmark historical vs. active alarm switching, aggregate counts, and grid scrolling.
 - **`benchmark-tabular.mjs`**: Simulates 5,000+ point tabular datasets with content filter routing, measuring repeat refreshes, polling updates, and filtering performance.
 
-*Sources: [src/AdminUI/tools/benchmark-grid.mjs:1-77](), [src/AdminUI/tools/benchmark-events.mjs:1-59](), [src/AdminUI/tools/benchmark-alarms.mjs:1-90](), [src/AdminUI/tools/benchmark-tabular.mjs:1-86]()*
+*Sources: [src/AdminUI/tools/benchmark-grid.mjs:1-77](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/tools/benchmark-grid.mjs#L1-L77), [src/AdminUI/tools/benchmark-events.mjs:1-59](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/tools/benchmark-events.mjs#L1-L59), [src/AdminUI/tools/benchmark-alarms.mjs:1-90](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/tools/benchmark-alarms.mjs#L1-L90), [src/AdminUI/tools/benchmark-tabular.mjs:1-86](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/tools/benchmark-tabular.mjs#L1-L86)*
 
 ```mermaid
 graph TD
@@ -227,6 +227,6 @@ graph TD
   style PW fill:#fff,stroke:#000,stroke-width:1px
   style RT fill:#fff,stroke:#000,stroke-width:1px
 ```
-*Sources: [src/AdminUI/tools/benchmark-grid.mjs:1-77](), [src/AdminUI/tools/benchmark-events.mjs:1-35](), [src/AdminUI/tools/benchmark-tabular.mjs:1-55]*
+*Sources: [src/AdminUI/tools/benchmark-grid.mjs:1-77](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/tools/benchmark-grid.mjs#L1-L77), [src/AdminUI/tools/benchmark-events.mjs:1-35](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/tools/benchmark-events.mjs#L1-L35), [src/AdminUI/tools/benchmark-tabular.mjs:1-55](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/tools/benchmark-tabular.mjs#L1-L55)*
 
 ---

@@ -37,7 +37,7 @@ The following files were used as context for generating this wiki page:
 
 ## Purpose and Scope
 
-The JSON-SCADA platform utilizes Scalable Vector Graphics (SVG) combined with the custom **SAGE** (SVG Animation and Graphics Engine) display engine for real-time HMI synoptic visualization. Screen authoring is performed primarily via vector graphics editors like Inkscape, embedding strict, HTML-escaped JSON configuration dictionaries into the `inkscape:label` attribute of SVG elements [src/svg-display-editor/README.md:1-38] [svg/.agents/skills/svg-scada/SKILL.md:10-20]. 
+The JSON-SCADA platform utilizes Scalable Vector Graphics (SVG) combined with the custom **SAGE** (SVG Animation and Graphics Engine) display engine for real-time HMI synoptic visualization. Screen authoring is performed primarily via vector graphics editors like Inkscape, embedding strict, HTML-escaped JSON configuration dictionaries into the `inkscape:label` attribute of SVG elements [src/svg-display-editor/README.md:1-38](https://github.com/riclolsen/json-scada/blob/master/src/svg-display-editor/README.md#L1-L38) [svg/.agents/skills/svg-scada/SKILL.md:10-20](https://github.com/riclolsen/json-scada/blob/master/svg/.agents/skills/svg-scada/SKILL.md#L10-L20).
 
 This page serves as a high-level parent overview of the visualization ecosystem. For deep technical reference, refer to the child pages:
 - [SAGE Engine Internals](/riclolsen/json-scada/wiki/SAGE-Engine-Internals) — Details on `SageEngine` parsing, bindings, animations, alarm boxes, Vega charts, time machine replay, and the QuickJS script sandbox.
@@ -66,25 +66,25 @@ graph TD
     User --> Authoring
     Authoring --> Inkscape
 ```
-Sources: `src/svg-display-editor/README.md:1-38`, `svg/.agents/skills/svg-scada/SKILL.md:10-20`, `src/AdminUI/src/lib/sage/sageEngine.js:16-134`
+Sources: [src/svg-display-editor/README.md:1-38](https://github.com/riclolsen/json-scada/blob/master/src/svg-display-editor/README.md#L1-L38), [svg/.agents/skills/svg-scada/SKILL.md:10-20](https://github.com/riclolsen/json-scada/blob/master/svg/.agents/skills/svg-scada/SKILL.md#L10-L20), [src/AdminUI/src/lib/sage/sageEngine.js:16-134](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L16-L134)
 
 ---
 
 ## 10.1 SAGE Engine Internals
 
-The runtime visualization engine (`SageEngine`) runs natively inside the Vue.js AdminUI SPA (`src/AdminUI/src/lib/sage/sageEngine.js`) [src/AdminUI/AGENTS.md:28-30, src/AdminUI/src/lib/sage/sageEngine.js:74-134]. It parses Inkscape-tagged SVG elements, compiles tag references and selectors (`!JSON`, `!STR`), tracks real-time point subscriptions via `opcClient`, and handles dynamic graphical updates such as color changes, bar scaling, rotation, sliding, and text formatting [src/AdminUI/src/lib/sage/sageEngine.js:74-134].
+The runtime visualization engine (`SageEngine`) runs natively inside the Vue.js AdminUI SPA (`src/AdminUI/src/lib/sage/sageEngine.js`) [src/AdminUI/AGENTS.md:28-30](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/AGENTS.md#L28-L30), [src/AdminUI/src/lib/sage/sageEngine.js:74-134](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L74-L134). It parses Inkscape-tagged SVG elements, compiles tag references and selectors (`!JSON`, `!STR`), tracks real-time point subscriptions via `opcClient`, and handles dynamic graphical updates such as color changes, bar scaling, rotation, sliding, and text formatting [src/AdminUI/src/lib/sage/sageEngine.js:74-134](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L74-L134).
 
-Advanced capabilities include integrated alarm notification boxes, Vega chart overlays, historical time-machine replay, and QuickJS script sandboxing for customized screen behaviors [src/AdminUI/src/lib/sage/sageEngine.js:1-134, src/AdminUI/package.json:11-18].
+Advanced capabilities include integrated alarm notification boxes, Vega chart overlays, historical time-machine replay, and QuickJS script sandboxing for customized screen behaviors [src/AdminUI/src/lib/sage/sageEngine.js:1-134](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L1-L134), [src/AdminUI/package.json:11-18](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/package.json#L11-L18).
 
 For complete technical specifications, architecture diagrams, and script APIs, see [SAGE Engine Internals](/riclolsen/json-scada/wiki/SAGE-Engine-Internals).
 
-Sources: `src/AdminUI/AGENTS.md:28-30`, `src/AdminUI/src/lib/sage/sageEngine.js:1-134`, `src/AdminUI/package.json:11-18`
+Sources: [src/AdminUI/AGENTS.md:28-30](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/AGENTS.md#L28-L30), [src/AdminUI/src/lib/sage/sageEngine.js:1-134](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L1-L134), [src/AdminUI/package.json:11-18](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/package.json#L11-L18)
 
 ---
 
 ## 10.2 SVG Symbol Libraries and Animation Examples
 
-JSON-SCADA includes a rich set of pre-built symbol libraries and tutorial displays located in the `svg/` and `conf-templates/` directories [svg/AGENTS.md:21-27, conf-templates/AGENTS.md:24-25]. These include industrial domain graphics covering electrical substations, water treatment, wind/solar generation, oil & gas P&IDs, and the `scada_anim_*` series of interactive animation training screens [svg/AGENTS.md:21-27].
+JSON-SCADA includes a rich set of pre-built symbol libraries and tutorial displays located in the `svg/` and `conf-templates/` directories [svg/AGENTS.md:21-27](https://github.com/riclolsen/json-scada/blob/master/svg/AGENTS.md#L21-L27), [conf-templates/AGENTS.md:24-25](https://github.com/riclolsen/json-scada/blob/master/conf-templates/AGENTS.md#L24-L25). These include industrial domain graphics covering electrical substations, water treatment, wind/solar generation, oil & gas P&IDs, and the `scada_anim_*` series of interactive animation training screens [svg/AGENTS.md:21-27](https://github.com/riclolsen/json-scada/blob/master/svg/AGENTS.md#L21-L27).
 
 ```mermaid
 graph TD
@@ -99,17 +99,17 @@ graph TD
         DomainDisplays
     end
 ```
-Sources: `svg/AGENTS.md:21-27`, `conf-templates/AGENTS.md:24-25`
+Sources: [svg/AGENTS.md:21-27](https://github.com/riclolsen/json-scada/blob/master/svg/AGENTS.md#L21-L27), [conf-templates/AGENTS.md:24-25](https://github.com/riclolsen/json-scada/blob/master/conf-templates/AGENTS.md#L24-L25)
 
 For detailed asset inventories, tag mapping conventions, and layout structures, see [SVG Symbol Libraries and Animation Examples](/riclolsen/json-scada/wiki/SVG-Symbol-Libraries-and-Animation-Examples).
 
-Sources: `svg/AGENTS.md:21-27`, `conf-templates/AGENTS.md:24-25`
+Sources: [svg/AGENTS.md:21-27](https://github.com/riclolsen/json-scada/blob/master/svg/AGENTS.md#L21-L27), [conf-templates/AGENTS.md:24-25](https://github.com/riclolsen/json-scada/blob/master/conf-templates/AGENTS.md#L24-L25)
 
 ---
 
 ## 10.3 Realtime OPC Client API for Displays
 
-Client-side communication between SVG displays, custom web apps, and the backend infrastructure relies on `opcClient.js` [src/AdminUI/src/lib/sage/sageEngine.js:16]. This module manages WebSocket connectivity, authentication persistence via JWT cookies, point subscription pooling, and command execution pipelines.
+Client-side communication between SVG displays, custom web apps, and the backend infrastructure relies on `opcClient.js` [src/AdminUI/src/lib/sage/sageEngine.js:16](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L16). This module manages WebSocket connectivity, authentication persistence via JWT cookies, point subscription pooling, and command execution pipelines.
 
 ```mermaid
 graph TD
@@ -123,10 +123,10 @@ graph TD
         AuthServer
     end
 ```
-Sources: `src/AdminUI/src/lib/sage/sageEngine.js:16`, `src/AdminUI/AGENTS.md:22-30`
+Sources: [src/AdminUI/src/lib/sage/sageEngine.js:16](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L16), [src/AdminUI/AGENTS.md:22-30](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/AGENTS.md#L22-L30)
 
 For API method signatures, polling intervals, point information dialog handlers, and debugging tools, see [Realtime OPC Client API for Displays](/riclolsen/json-scada/wiki/Realtime-OPC-Client-API-for-Displays).
 
-Sources: `src/AdminUI/src/lib/sage/sageEngine.js:16`, `src/AdminUI/AGENTS.md:22-30`
+Sources: [src/AdminUI/src/lib/sage/sageEngine.js:16](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/src/lib/sage/sageEngine.js#L16), [src/AdminUI/AGENTS.md:22-30](https://github.com/riclolsen/json-scada/blob/master/src/AdminUI/AGENTS.md#L22-L30)
 
 ---
